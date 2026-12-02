@@ -379,11 +379,14 @@ class Verifier {
   }
 
   /**
-   * Draws the trace of the selected result again (after a change of mode).
+   * Draws the trace of the selected result again (after a change of mode),
+   * with the results that have a trace to choose from.
    */
   redrawTrace() {
     const item = this.run.results[this.resultIndex];
-    this.studio.bottom.setTrace(this.view, item ? item.result : null, { step: this.step, mode: this.studio.mode, writer: this.studio.writer });
+    const choices = this.run.results.map((other, index) => ({ index: index, trace: !!other.result.trace, goal: other.result.goal + (other.result.note ? " (" + other.result.note + ")" : "") }))
+      .filter(choice => choice.trace || choice.index === this.resultIndex);
+    this.studio.bottom.setTrace(this.view, item ? item.result : null, { step: this.step, mode: this.studio.mode, writer: this.studio.writer, choices: choices, chosen: this.resultIndex });
   }
 }
 // ----------------------------------------------------------------

@@ -53,6 +53,16 @@ class PvLanguage {
         , choice: "\\mathcal{D}[{#1}, {#2}]" // D for an informal call to a distinguisher in observational equivalence
         , fail: "\\mathsf{fail}"
         , reduces: "{#1} \\rightarrow {#2}"
+        , traces: "\\forall t \\in \\mathcal{T}(\\pi).\\; {#1}"
+        , knowledge: "\\mathcal{K}_{\\mathcal{A}}(t)"
+        , knowledgePhase: "\\mathcal{K}^{#1}_{\\mathcal{A}}(t)"
+        , at: "t_{#2} = {#1}"
+        , injective: "\\exists \\phi \\colon \\mathbb{N} \\hookrightarrow \\mathbb{N}.\\; {#1}"
+        , injectiveStep: "\\phi({#1})"
+        , exists: "\\exists {#1}.\\ {#2}"
+        , equivalent: "{#1} \\approx {#2}"
+        , projection: "\\pi|_{#1}"
+        , substitution: "{}^{#1}\\!/_{#2}"
         , attackerActiveColor: "#c62828"
         , attackerPassiveColor: "#e8870b"
         
@@ -66,12 +76,16 @@ class PvLanguage {
         new: [I18n.mark("name"), I18n.mark("type")], let: [I18n.mark("pattern"), I18n.mark("value")], letFilter: [I18n.mark("variables"), I18n.mark("condition")],
         in: [I18n.mark("channel"), I18n.mark("pattern")], out: [I18n.mark("channel"), I18n.mark("message")], event: [I18n.mark("event")], insert: [I18n.mark("row")],
         get: [I18n.mark("row")], getSuchthat: [I18n.mark("row"), I18n.mark("condition")], if: [I18n.mark("condition")], phase: [I18n.mark("number")],
-        sync: [I18n.mark("number")], call: [I18n.mark("call")], reduces: [I18n.mark("left"), I18n.mark("right")]
+        sync: [I18n.mark("number")], call: [I18n.mark("call")], reduces: [I18n.mark("left"), I18n.mark("right")],
+        traces: [I18n.mark("property")], knowledgePhase: [I18n.mark("number")], at: [I18n.mark("event"), I18n.mark("step")],
+        injective: [I18n.mark("property")], injectiveStep: [I18n.mark("step")], exists: [I18n.mark("variables"), I18n.mark("formula")],
+        equivalent: [I18n.mark("left"), I18n.mark("right")], projection: [I18n.mark("rule")], substitution: [I18n.mark("term"), I18n.mark("variable")]
       }
     , GROUPS: [
           { title: I18n.mark("Actions"), keys: ["new", "let", "letFilter", "in", "out", "event", "insert", "get", "getSuchthat", "if", "phase", "sync", "call", "nil", "yield", "repl", "par"] }
         , { title: I18n.mark("Terms"), keys: ["choice", "fail", "reduces"] }
         , { title: I18n.mark("Builtin types"), keys: ["type:bitstring", "type:bool", "type:nat", "type:channel"] }
+        , { title: I18n.mark("Security goals"), keys: ["traces", "knowledge", "knowledgePhase", "at", "injective", "injectiveStep", "exists", "equivalent", "projection", "substitution"] }
         , { title: I18n.mark("Colours"), keys: ["attackerActiveColor", "attackerPassiveColor"] }
       ]
   };

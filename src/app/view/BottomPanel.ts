@@ -64,6 +64,9 @@ class BottomPanel {
     this.$root.on("click", ".st-result", function() {
       panel.handlers.result(Number($(this).attr("data-index")));
     });
+    this.$root.on("change", ".st-trace-choice", function() {
+      panel.handlers.result(Number($(this).val()));
+    });
     this.$root.on("click", ".st-history-entry", function() {
       panel.handlers.jump(Number($(this).attr("data-index")));
     });

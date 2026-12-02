@@ -288,7 +288,7 @@ class TraceMapper {
    * @param {Object} trace The trace from OutputParser.
    * @param {Object} listing The listing of the process the query was run on.
    * @param {Analysis} analysis The Analysis of the model, or null.
-   * @return {Object} {lanes, attackerLane, steps, found, conclusion}.
+   * @return {Object} {lanes, attackerLane, steps, found, conclusion, passive}.
    */
   static build(trace: any, listing: any, analysis: Analysis) {
     const { map, listing: parsed } = analysis ? TraceMapper.mapOccurrences(listing, analysis.program) : { map: new Map(), listing: TraceMapper.parseListing(listing) };
@@ -333,7 +333,8 @@ class TraceMapper {
       }
       steps.push({ index: i, ...st, lane, source, lane2, source2, label: TraceMapper.stepLabel(st) });
     });
-    return { lanes, attackerLane: lanes.length, steps, found: trace.found, conclusion: trace.conclusion };
+    const passive = steps.some(step => step.kind === "comm" && !!step.recipe) || !!(analysis && analysis.setting("attacker") === "passive");
+    return { lanes, attackerLane: lanes.length, steps, found: trace.found, conclusion: trace.conclusion, passive: passive };
   }
 
   /**

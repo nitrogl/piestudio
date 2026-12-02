@@ -432,11 +432,13 @@ class OutputParser {
     if ((m = t.match(new RegExp("^new (\\S+?): (\\S+) creating (\\S+)" + AT)))) {
       return { kind: "new", name: m[1], type: m[2], value: m[3], occ: +m[4], copy: C(m[5]), goal: !!m[6], text: t };
     }
-    const RECV = " at \\{(\\d+)\\}(?: in copy (.*?))? received at \\{(\\d+)\\}(?: in copy (.*?))?( \\(goal\\))?$";
+    const RECV = " at \\{(\\d+)\\}(?: in copy (.*?))? received at \\{(\\d+)\\}(?: in copy (.*?))?( \\(goal\\))?(?: \\(input (?:fails|blocks)\\))?(?:; the attacker receives the message as ([\\s\\S]+?))?$";
     // out(c, M) [with ~M = T, ...]: the message shown is M with its ~M replaced by their terms
     let o;
     if ((m = t.match(new RegExp("^out\\(([\\s\\S]*?)" + RECV))) && (o = OutputParser.ioBody(m[1]))) {
-      return { kind: "comm", channel: o.channel, var: o.var, message: o.message, ...(o.defs ? { defs: o.defs } : {}), occ: +m[2], copy: C(m[3]), recvOcc: +m[4], recvCopy: C(m[5]), goal: !!m[6], text: t };
+      const recipe = m[7] ? m[7].trim() : null;
+      const named = recipe && /^~M(_\d+)?$/.test(recipe) ? recipe : null;
+      return { kind: "comm", channel: o.channel, var: o.var || named, message: o.message, ...(o.defs ? { defs: o.defs } : {}), ...(recipe ? { recipe: recipe } : {}), occ: +m[2], copy: C(m[3]), recvOcc: +m[4], recvCopy: C(m[5]), goal: !!m[6], text: t };
     }
     if ((m = t.match(new RegExp("^out\\(([\\s\\S]*?)" + AT))) && (o = OutputParser.ioBody(m[1]))) {
       return { kind: "out", channel: o.channel, var: o.var, message: o.message, ...(o.defs ? { defs: o.defs } : {}), occ: +m[2], copy: C(m[3]), goal: !!m[4], text: t };

@@ -28,6 +28,7 @@ class TraceView {
     , arrowRow: 48
     , boxRow: 38
     , noteRow: 28
+    , tap: 8
   };
 
   /**
@@ -74,7 +75,7 @@ class TraceView {
     const size = TraceView.SIZE;
     const middle = Math.ceil(view.lanes.length/2);
     const columns = view.lanes.map((lane, i) => ({ kind: "lane", lane: i, label: lane.label }));
-    columns.splice(middle, 0, { kind: "attacker", label: I18n.t("Attacker") });
+    columns.splice(middle, 0, { kind: "attacker", label: view.passive ? I18n.t("Passive attacker") : I18n.t("Attacker") });
     const width = Math.max(size.columnMin, Math.min(size.columnMax, Math.floor((available - size.left - 20)/columns.length)));
     columns.forEach((column, i) => {
       column.x = size.left + width/2 + i*width;
@@ -91,7 +92,7 @@ class TraceView {
         height = Math.max(size.arrowRow, content + 30);
         kind = "arrow";
       } else if (step.kind === "comm" && has(step.lane) && has(step.lane2) && step.lane !== step.lane2) {
-        height = Math.max(size.arrowRow, content + 30);
+        height = Math.max(size.arrowRow, content + 30) + (step.recipe ? size.tap : 0);
         kind = "comm";
       } else if (!has(step.lane) && !["attacker-knows", "attacker-test", "event-executed"].includes(step.kind)) {
         height = Math.max(size.noteRow, content + 8);
@@ -104,6 +105,7 @@ class TraceView {
         , step: step
         , x: has(step.lane) ? xOf(step.lane) : attackerX
         , x2: kind === "comm" ? xOf(step.lane2) : null
+        , overheard: kind === "comm" && !!step.recipe
       };
       y += height;
       return row;
@@ -247,7 +249,8 @@ class TraceView {
       Object.keys(attributes).forEach(key => node.setAttribute(key, String(attributes[key])));
       return node;
     };
-    const heads = layout.columns.map(column => "<div class=\"st-msc-lane" + (column.kind === "attacker" ? " st-msc-attacker" : "") + "\" style=\"left:"
+    const passive = view.passive ? " st-passive" : "";
+    const heads = layout.columns.map(column => "<div class=\"st-msc-lane" + (column.kind === "attacker" ? " st-msc-attacker" + passive : "") + "\" style=\"left:"
       + (column.x - layout.width/2 + 8) + "px;width:" + (layout.width - 16) + "px\" title=\"" + MathRenderer.escape(column.label)
       + "\"><i class=\"fas " + (column.kind === "attacker" ? "fa-user-secret" : "fa-user") + "\"></i> <span>" + this.laneName(column) + "</span></div>");
     const ends = row => {
@@ -261,7 +264,7 @@ class TraceView {
       if (row.kind === "arrow" || row.kind === "comm") {
         const { from, to } = ends(row);
         return "<div class=\"st-msc-label" + on + "\" data-index=\"" + i + "\" style=\"left:" + (Math.min(from, to) + 8) + "px;width:" + (Math.abs(to - from) - 16) + "px" + title
-          + this.printed(current, i) + "</div>";
+          + "<span class=\"st-msc-text\">" + this.printed(current, i) + "</span></div>";
       }
       if (row.kind === "box") {
         const kind = current.goal ? "st-goal" : current.kind === "event" || current.kind === "event-executed" ? "st-event"
@@ -283,18 +286,26 @@ class TraceView {
     layout.rows.forEach((row, i) => $labels.eq(i).css("top", row.y + (row.kind === "box" ? 5 : row.kind === "note" ? 4 : 2)));
 
     const svg = element("svg", { class: "st-msc", width: layout.chartWidth, height: layout.chartHeight });
-    const marker = element("marker", { id: "st-msc-arrow", viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
-    marker.appendChild(element("path", { d: "M 0 0 L 10 5 L 0 10 z", class: "st-msc-head" }));
+    const arrowhead = (id, kind) => {
+      const marker = element("marker", { id: id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 7, markerHeight: 7, orient: "auto-start-reverse" });
+      marker.appendChild(element("path", { d: "M 0 0 L 10 5 L 0 10 z", class: "st-msc-head" + kind }));
+      return marker;
+    };
     const defs = element("defs", {});
-    defs.appendChild(marker);
+    defs.appendChild(arrowhead("st-msc-arrow", ""));
+    defs.appendChild(arrowhead("st-msc-tap", " st-passive"));
     svg.appendChild(defs);
-    layout.columns.forEach(column => svg.appendChild(element("line", { x1: column.x, y1: 0, x2: column.x, y2: layout.chartHeight - 6, class: "st-msc-life" + (column.kind === "attacker" ? " st-msc-attacker" : "") })));
+    layout.columns.forEach(column => svg.appendChild(element("line", { x1: column.x, y1: 0, x2: column.x, y2: layout.chartHeight - 6, class: "st-msc-life" + (column.kind === "attacker" ? " st-msc-attacker" + passive : "") })));
     layout.rows.forEach((row, i) => {
       svg.appendChild(element("rect", { x: 0, y: row.y, width: layout.chartWidth, height: row.height, class: "st-msc-row" + (step === i ? " st-on" : ""), "data-index": i }));
       if (row.kind === "arrow" || row.kind === "comm") {
         const { from, to } = ends(row);
-        const y = row.y + row.height - 13;
+        const y = row.y + row.height - 13 - (row.overheard ? size.tap : 0);
         svg.appendChild(element("line", { x1: from, y1: y, x2: to + (to > from ? -4 : 4), y2: y, class: "st-msc-message" + (row.step.goal ? " st-goal" : ""), "marker-end": "url(#st-msc-arrow)" }));
+        if (row.overheard) {
+          const x = layout.attackerX;
+          svg.appendChild(element("line", { x1: from, y1: y + size.tap, x2: x + (x > from ? -4 : 4), y2: y + size.tap, class: "st-msc-tap", "marker-end": "url(#st-msc-tap)" }));
+        }
       }
     });
     $wrap.css({ height: layout.chartHeight }).prepend(svg);

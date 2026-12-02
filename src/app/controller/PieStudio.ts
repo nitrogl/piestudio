@@ -118,7 +118,7 @@ class PieStudio {
 
   /**
    * Creates the views and loads the model of before a new load of the page,
-   * the last model, or the first example.
+   * the last model, or a new model.
    */
   start() {
     // The page is translated before the views copy any of its texts
@@ -208,7 +208,7 @@ class PieStudio {
     } else if (saved && typeof saved.text === "string") {
       this.load(saved.text, saved.fileName || "untitled.pv", saved.pp || "", false);
     } else if (!linked) {
-      this.openExample(Examples.LIST[0].id);
+      this.load(PieStudio.blank(), "untitled.pv", "", false);
     }
     if (linked) {
       this.openLinkedModel(linked);

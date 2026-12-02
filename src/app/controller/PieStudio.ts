@@ -547,6 +547,10 @@ class PieStudio {
         this.history.markSaved();
         this.updateChrome();
         break;
+
+      case "renameFile":
+        this.renameFile();
+        break;
         
       case "export":
         this.exportModel();
@@ -1556,6 +1560,31 @@ class PieStudio {
    */
   shortcuts() {
     this.dialogs.inform(I18n.t("Keyboard shortcuts"), $("#shortcuts-template").html(), "fa-keyboard");
+  }
+
+  /**
+   * Renames the file of the model, which keeps its extension.
+   */
+  renameFile() {
+    const extension = (/\.[^./\\]+$/.exec(this.fileName) || [".pv"])[0];
+    this.dialogs.prompt({
+        title: I18n.t("Rename the model")
+      , label: I18n.t("File name, ending in {extension}", { extension: extension })
+      , value: this.fileName
+      , validate: name => {
+          if (name === "" || name.toLowerCase() === extension.toLowerCase()) {
+            return I18n.t("Give the file a name.");
+          }
+          return /[\\/:*?"<>|]/.test(name) ? I18n.t("The name cannot contain {characters}.", { characters: "\\ / : * ? \" < > |" }) : null;
+        }
+    }).then(name => {
+      if (name) {
+        const base = name.toLowerCase().endsWith(extension.toLowerCase()) ? name.slice(0, name.length - extension.length) : name;
+        this.fileName = base + extension;
+        this.updateChrome();
+        this.autosave();
+      }
+    });
   }
 
   /**

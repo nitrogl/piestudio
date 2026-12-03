@@ -24,9 +24,9 @@ class PvLanguage {
 
   /**
    * The conventions of ProVerif, added to those of the core: its actions,
-   * the structure of processes, diff, fail and the rules of destructors,
-   * and the colours of the attacker. The names of the parts and the titles
-   * of the groups are translated where they show.
+   * the structure of processes, diff, fail, the rules of destructors, the
+   * security goals and the colours of the attacker. The names of the parts
+   * and the titles of the groups are translated where they show.
    *
    * @type {Object}
    */

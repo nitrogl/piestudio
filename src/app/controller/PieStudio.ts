@@ -19,7 +19,7 @@ class PieStudio {
    *
    * @type {string}
    */
-  static VERSION = "2.1.32";
+  static VERSION = "2.1.64";
 
   /**
    * The key of the autosaved model in the browser storage.

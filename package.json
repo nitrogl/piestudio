@@ -1,6 +1,6 @@
 {
   "name": "piestudio",
-  "version": "2.1.32",
+  "version": "2.1.64",
   "private": true,
   "description": "Draw security protocols whose blocks are lines of ProVerif, and verify them with ProVerif 2.05 in the browser",
   "author": "Roberto Metere",

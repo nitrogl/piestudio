@@ -319,6 +319,13 @@ class LatexWriter extends NotationWriter {
       case "LetFunDecl":
         return this.ident(d.name.name, "fun") + (d.params && d.params.length ? "(" + typed(d.params) + ")" : "") + " = " + this.term(d.body);
 
+      case "QueryDecl":
+      case "LemmaDecl":
+      case "NotDecl":
+      case "NonInterfDecl":
+      case "WeakSecretDecl":
+        return new GoalWriter(this).declaration(d);
+
       default:
         return c ? null : null;
     }

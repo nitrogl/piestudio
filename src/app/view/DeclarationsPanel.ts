@@ -318,6 +318,42 @@ class DeclarationsPanel {
   }
 
   /**
+   * Builds the rows of the goals that the model has without a declaration:
+   * the equivalence of a biprocess, and that of "equivalence P Q".
+   *
+   * @param {Analysis} analysis The analysis of the model.
+   * @param {Object} options The mode and the writer.
+   * @return {Array<jQuery>} The rows.
+   */
+  implicitGoals(analysis: Analysis, options: any): JQuery[] {
+    const goals = [];
+    if (analysis.check.hasChoice) {
+      goals.push({ keyword: "choice", label: I18n.t("Observational equivalence of the biprocess (choice)"), tex: writer => new GoalWriter(writer).biprocess() });
+    }
+    if (analysis.program.equivalence) {
+      goals.push({ keyword: "equivalence", label: I18n.t("Observational equivalence of the two processes"), tex: writer => new GoalWriter(writer).equivalence(analysis.program.equivalence) });
+    }
+    return goals.map(goal => {
+      let html = null;
+      if (options.mode === "design" && options.writer) {
+        try {
+          const tex = goal.tex(options.writer);
+          html = MathRenderer.fits(tex) ? MathRenderer.html(tex) : null;
+        } catch (e) {
+          html = null;
+        }
+      }
+      const $label = $("<span class=\"st-decl-label\"></span>");
+      if (html) {
+        $label.addClass("st-math").html(html);
+      } else {
+        $label.text(goal.label);
+      }
+      return $("<div class=\"st-goal-implicit\"></div>").attr("title", goal.label).append($("<span class=\"st-decl-keyword\"></span>").text(goal.keyword), $label);
+    });
+  }
+
+  /**
    * Shortens the code of a declaration for its row.
    *
    * @param {string} source The code of the declaration.

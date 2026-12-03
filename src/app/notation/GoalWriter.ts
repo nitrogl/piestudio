@@ -25,7 +25,7 @@ class GoalWriter {
 
   /**
    * The names of the steps that a goal does not name.
-   * 
+   *
    * TODO: this is to double-check, but it seems like that
    *
    * @type {Array<string>}
@@ -62,34 +62,56 @@ class GoalWriter {
    * @return {string|null} The LaTeX, or null when a part has no formula.
    */
   declaration(d: any): string | null {
+    const parts = this.parts(d);
+    return parts.length && parts.every(part => part !== null) ? parts.join(" \\\\ ") : null;
+  }
+
+  /**
+   * Writes the goals of a declaration, one each: the queries of a query,
+   * the lemmas of a lemma, or the goal of the declaration.
+   *
+   * @param {Object} d The declaration.
+   * @return {Array<string|null>} The LaTeX of each, or null.
+   */
+  parts(d: any): Array<string | null> {
     this.taken = new Set((d.vars || []).map(v => v.name.name));
     GoalWriter.names(d, this.taken);
-    let parts = [];
     switch (d.kind) {
       case "QueryDecl":
-        parts = d.queries.map(q => this.query(q, d.vars));
-        break;
+        return d.queries.map(q => this.query(q, d.vars));
 
       case "LemmaDecl":
-        parts = d.lemmas.map(l => (l.ror ? null : this.property(l.term, d.vars, l.publicVars)));
-        break;
+        return d.lemmas.map(l => (l.ror ? null : this.property(l.term, d.vars, l.publicVars)));
 
       case "NotDecl":
-        parts = [this.property(d.term, d.vars, [])];
-        break;
+        return [this.property(d.term, d.vars, [])];
 
       case "NonInterfDecl":
-        parts = [this.noninterf(d.items)];
-        break;
+        return [this.noninterf(d.items)];
 
       case "WeakSecretDecl":
-        parts = [this.weakSecret(d.name.name)];
-        break;
+        return [this.weakSecret(d.name.name)];
 
       default:
-        return null;
+        return [];
     }
-    return parts.length && parts.every(part => part !== null) ? parts.join(" \\\\ ") : null;
+  }
+
+  /**
+   * Writes the goal of a result of ProVerif.
+   *
+   * @param {Object} goal The goal, as ResultGoals finds it.
+   * @return {string|null} The LaTeX, or null.
+   */
+  goal(goal: any): string | null {
+    if (goal.processes) {
+      return this.equivalence(goal.processes);
+    }
+    if (goal.biprocess) {
+      return this.biprocess();
+    }
+    const part = this.parts(goal.decl)[goal.index];
+    return part === undefined ? null : part;
   }
 
   /**
@@ -124,7 +146,6 @@ class GoalWriter {
   property(term: any, vars: any[], publicVars: any[]): string | null {
     const correspondence = term.kind === "BinOp" && term.op === "==>" && !(term.right.kind === "Ident" && term.right.name === "false");
     const body = correspondence ? this.correspondence(term, vars) : this.never(term.kind === "BinOp" && term.op === "==>" ? term.left : term, vars);
-    
     return body === null ? null : LatexWriter.fill(this.conv.get("traces"), { 1: GoalWriter.under(body) }) + this.publicVars(publicVars);
   }
 
@@ -138,12 +159,10 @@ class GoalWriter {
   never(term: any, vars: any[]): string | null {
     const fact = this.fact(term, { hypothesis: false }, true);
     let body = fact ? fact.tex : null;
-    
     if (!fact) {
       const formula = this.formula(term, { hypothesis: false });
       body = formula ? this.conv.get("not") + "\\left(" + formula.tex + "\\right)" : null;
     }
-    
     return body === null ? null : this.forall(this.used(vars, [term]), body);
   }
 
@@ -163,16 +182,13 @@ class GoalWriter {
     const step = injective ? (named ? this.writer.ident(named, "var") : this.fresh()) : null;
     const left = this.formula(term.left, { hypothesis: true, step: step });
     const right = this.formula(term.right, { hypothesis: false, injective: step });
-    
     if (left === null || right === null) {
       return null;
     }
-    
     const universal = this.used(vars, [term.left]);
     const existential = this.used(vars, [term.right]).filter(v => !universal.includes(v));
     const conclusion = existential.length ? W.fill(c.get("exists"), { 1: this.list(existential), 2: GoalWriter.under(right.tex) }) : right.tex;
     const body = this.forall(universal.concat(step && !named ? [{ step: step }] : []), left.tex + " " + c.get("implies") + " " + conclusion);
-    
     return injective ? W.fill(c.get("injective"), { 1: GoalWriter.under(body) }) : body;
   }
 
@@ -189,7 +205,6 @@ class GoalWriter {
    */
   formula(node: any, ctx: any) {
     const W = LatexWriter;
-    
     if (node.kind === "BinOp" && (node.op === "&&" || node.op === "||")) {
       const op = W.OPS[node.op];
       const l = this.formula(node.left, ctx);
@@ -199,17 +214,13 @@ class GoalWriter {
       }
       return { tex: W.paren(l, op.level + 1) + " " + this.conv.get(op.conv) + " " + W.paren(r, op.level), level: op.level };
     }
-    
     if (node.kind === "BinOp" && node.op === "==>") {
       return this.nested(node, ctx);
     }
-    
     if (node.kind === "Ident" && (node.name === "true" || node.name === "false")) {
       return { tex: node.name === "true" ? "\\top" : "\\bot", level: W.ATOM };
     }
-    
     const fact = this.fact(node, ctx, false);
-    
     return fact || this.writer.termLevel(node);
   }
 
@@ -227,51 +238,42 @@ class GoalWriter {
     const c = this.conv;
     const member = (element, set) => ({ tex: element + (negated ? " \\notin " : " \\in ") + set, level: GoalWriter.FACT_LEVEL });
     const phase = n => (n === undefined || n === null ? "" : "\\ (" + W.fill(c.get("phase"), { 1: String(n) }) + ")");
-    
     if (node.kind === "App" && node.fn.name === "attacker" && node.args.length === 1) {
       const known = node.phase === undefined || node.phase === null ? c.get("knowledge") : W.fill(c.get("knowledgePhase"), { 1: String(node.phase) });
       return member(this.writer.term(node.args[0]), known);
     }
-    
     if (node.kind === "App" && node.fn.name === "mess" && node.args.length === 2) {
       const sent = member(W.fill(c.get("out"), { 1: this.writer.term(node.args[0]), 2: this.writer.term(node.args[1]) }), "t");
       return { tex: sent.tex + phase(node.phase), level: sent.level };
     }
-    
     if (node.kind !== "GEvent" && node.kind !== "GTable") {
       return null;
     }
-    
     const element = node.kind === "GEvent" ? this.event(node) : this.row(node);
     if (element === null) {
       return null;
     }
-    
     const at = node.at ? this.writer.ident(node.at.name, "var") : null;
     const injective = node.kind === "GEvent" && node.injective;
     if (injective && ctx.hypothesis && ctx.step) {
       return { tex: W.fill(c.get("at"), { 1: element, 2: ctx.step }), level: GoalWriter.FACT_LEVEL };
     }
-    
     if (injective && !ctx.hypothesis && ctx.injective) {
       const mapped = W.fill(c.get("injectiveStep"), { 1: ctx.injective });
       return at
         ? { tex: W.fill(c.get("at"), { 1: element, 2: at }) + " " + c.get("and") + " " + at + " = " + mapped, level: W.OPS["&&"].level }
         : { tex: W.fill(c.get("at"), { 1: element, 2: mapped }), level: GoalWriter.FACT_LEVEL };
     }
-    
     if (at) {
       const placed = W.fill(c.get("at"), { 1: element, 2: at });
       return ctx.before
         ? { tex: placed + " " + c.get("and") + " " + at + " " + c.get("leq") + " " + ctx.before, level: W.OPS["&&"].level }
         : { tex: placed, level: GoalWriter.FACT_LEVEL };
     }
-    
     if (ctx.before) {
       const step = this.fresh();
       return { tex: W.fill(c.get("exists"), { 1: step + " " + c.get("leq") + " " + ctx.before, 2: W.fill(c.get("at"), { 1: element, 2: step }) }), level: 0 };
     }
-    
     return { tex: element + (negated ? " \\notin " : " \\in ") + "t" + phase(node.phase), level: GoalWriter.FACT_LEVEL };
   }
 
@@ -288,23 +290,18 @@ class GoalWriter {
     const c = this.conv;
     const inner = node.left;
     const element = inner.kind === "GEvent" ? this.event(inner) : null;
-    
     if (element === null) {
       return null;
     }
-    
     const named = inner.at ? this.writer.ident(inner.at.name, "var") : null;
     const step = named || this.fresh();
-    
     const then = this.formula(node.right, { ...ctx, hypothesis: false, before: step });
     if (then === null) {
       return null;
     }
-    
     const and = " " + c.get("and") + " ";
     const placed = W.fill(c.get("at"), { 1: element, 2: step }) + (named && ctx.before ? and + step + " " + c.get("leq") + " " + ctx.before : "");
     const body = placed + and + W.paren(then, W.OPS["&&"].level);
-    
     return named ? { tex: body, level: W.OPS["&&"].level }
       : { tex: W.fill(c.get("exists"), { 1: step + (ctx.before ? " " + c.get("leq") + " " + ctx.before : ""), 2: body }), level: 0 };
   }
@@ -319,11 +316,9 @@ class GoalWriter {
     if (node.kind === "GEvent") {
       return node.injective ? node : null;
     }
-    
     if (node.kind === "BinOp" && node.op === "&&") {
       return this.injectiveEvent(node.left) || this.injectiveEvent(node.right);
     }
-    
     return null;
   }
 
@@ -336,13 +331,11 @@ class GoalWriter {
   event(node: any): string | null {
     const e = node.args.length === 1 ? node.args[0] : null;
     let head = null;
-    
     if (e && e.kind === "App") {
       head = this.writer.application(e.fn.name, e.args.map(a => this.writer.termLevel(a)), "event");
     } else if (e && e.kind === "Ident") {
       head = this.writer.application(e.name, null, "event");
     }
-    
     return head === null ? null : LatexWriter.fill(this.conv.get("event"), { 1: head });
   }
 
@@ -357,7 +350,6 @@ class GoalWriter {
     if (!r || r.kind !== "App") {
       return null;
     }
-    
     return LatexWriter.fill(this.conv.get("insert"), { 1: this.writer.application(r.fn.name, r.args.map(a => this.writer.termLevel(a)), "table") });
   }
 
@@ -373,20 +365,16 @@ class GoalWriter {
     const c = this.conv;
     const name = this.writer.ident(q.name.name, "var");
     const options = (q.options || []).map(o => o.name && o.name.name);
-    
     if (!options.includes("real_or_random") && !options.includes("pv_real_or_random")) {
       return W.fill(c.get("traces"), { 1: GoalWriter.under(name + " \\notin " + c.get("knowledge")) }) + this.publicVars(q.publicVars);
     }
-    
     const type = this.typeOf(q.name.name);
     if (type === null) {
       return null;
     }
-    
     const fresh = name + "'";
     const left = "\\pi[" + W.fill(c.get("out"), { 1: "c", 2: name }) + "]";
     const right = "\\pi[" + W.fill(c.get("new"), { 1: fresh, 2: this.writer.type(type) }) + ".\\ " + W.fill(c.get("out"), { 1: "c", 2: fresh }) + "]";
-    
     return W.fill(c.get("equivalent"), { 1: left, 2: right }) + this.publicVars(q.publicVars);
   }
 
@@ -404,7 +392,6 @@ class GoalWriter {
     const binds = [];
     const left = [];
     const right = [];
-    
     items.forEach((item, i) => {
       const m = many ? "M_{" + (i + 1) + "}" : "M";
       const n = many ? "N_{" + (i + 1) + "}" : "N";
@@ -413,9 +400,7 @@ class GoalWriter {
       left.push(W.fill(c.get("substitution"), { 1: m, 2: x }));
       right.push(W.fill(c.get("substitution"), { 1: n, 2: x }));
     });
-    
     const body = W.fill(c.get("equivalent"), { 1: "\\pi\\{" + left.join("," + GoalWriter.BREAK) + "\\}", 2: "\\pi\\{" + right.join("," + GoalWriter.BREAK) + "\\}" });
-    
     return W.fill(c.get("forall"), { 1: binds.join("," + GoalWriter.BREAK), 2: GoalWriter.under(body) });
   }
 
@@ -454,7 +439,6 @@ class GoalWriter {
     const c = this.conv;
     const diff = W.fill(c.get("choice"), { 1: "x", 2: "y" });
     const side = value => W.fill(c.get("projection"), { 1: W.fill(c.get("reduces"), { 1: diff, 2: value }) });
-    
     return W.fill(c.get("equivalent"), { 1: side("x"), 2: side("y") });
   }
 
@@ -467,7 +451,6 @@ class GoalWriter {
    */
   equivalence(processes: any[]): string {
     const side = (p, i) => (p && p.kind === "Call" ? this.writer.action(p) : "\\pi_{" + (i + 1) + "}");
-    
     return LatexWriter.fill(this.conv.get("equivalent"), { 1: side(processes[0], 0), 2: side(processes[1], 1) });
   }
 
@@ -532,9 +515,7 @@ class GoalWriter {
    */
   used(vars: any[], nodes: any[]): any[] {
     const names = new Set();
-    
     nodes.forEach(node => GoalWriter.names(node, names));
-    
     return (vars || []).filter(v => names.has(v.name.name));
   }
 
@@ -548,20 +529,16 @@ class GoalWriter {
     if (!node || typeof node !== "object") {
       return;
     }
-    
     if (Array.isArray(node)) {
       node.forEach(item => GoalWriter.names(item, names));
       return;
     }
-    
     if (node.kind === "Ident") {
       names.add(node.name);
     }
-    
     if (node.at && node.at.name) {
       names.add(node.at.name);
     }
-    
     for (const [key, value] of Object.entries(node)) {
       if (key !== "fn" && key !== "at" && value && typeof value === "object") {
         GoalWriter.names(value, names);
@@ -576,12 +553,10 @@ class GoalWriter {
    */
   fresh(): string {
     let name = GoalWriter.STEPS.find(step => !this.taken.has(step));
-    
     for (let n = 1; !name; n++) {
       name = this.taken.has("i_" + n) ? null : "i_" + n;
     }
     this.taken.add(name);
-    
     return name.replace(/_(\d+)$/, "_{$1}");
   }
 
@@ -594,20 +569,16 @@ class GoalWriter {
    */
   typeOf(name: string): string | null {
     const analysis = this.writer.analysis;
-    
     if (!analysis || !analysis.program) {
       return null;
     }
-    
     for (const d of analysis.program.decls) {
       if ((d.kind === "FreeDecl" || d.kind === "ConstDecl") && d.names.some(n => n.name === name)) {
         return d.type.name;
       }
     }
-    
     const found = [];
     GoalWriter.news(analysis.program, name, found);
-    
     return found.length ? found[0] : null;
   }
 
@@ -622,17 +593,14 @@ class GoalWriter {
     if (!node || typeof node !== "object" || found.length) {
       return;
     }
-    
     if (Array.isArray(node)) {
       node.forEach(item => GoalWriter.news(item, name, found));
       return;
     }
-    
     if ((node.kind === "New" || node.kind === "TNew") && node.name && node.name.name === name && node.type) {
       found.push(node.type.name);
       return;
     }
-    
     for (const [key, value] of Object.entries(node)) {
       if (key !== "leadingComments" && key !== "trailingComments" && value && typeof value === "object") {
         GoalWriter.news(value, name, found);

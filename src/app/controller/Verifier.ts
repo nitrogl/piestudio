@@ -384,9 +384,37 @@ class Verifier {
    */
   redrawTrace() {
     const item = this.run.results[this.resultIndex];
+    const design = this.studio.mode === "design";
     const choices = this.run.results.map((other, index) => ({ index: index, trace: !!other.result.trace, goal: other.result.goal + (other.result.note ? " (" + other.result.note + ")" : "") }))
-      .filter(choice => choice.trace || choice.index === this.resultIndex);
+      .filter(choice => choice.trace || choice.index === this.resultIndex)
+      .map(choice => ({ ...choice, tex: design ? this.goalTex(choice.index) : null }));
     this.studio.bottom.setTrace(this.view, item ? item.result : null, { step: this.step, mode: this.studio.mode, writer: this.studio.writer, choices: choices, chosen: this.resultIndex });
+  }
+
+  /**
+   * Writes the goal of a result as a formula, from the goal of the file
+   * that it is about.
+   *
+   * @param {number} index The result.
+   * @return {string|null} The LaTeX, or null when the goal is not found or
+   *   has no formula.
+   */
+  goalTex(index: number): string | null {
+    const item = this.run.results[index];
+    const file = item ? this.run.files[item.fileIndex] : null;
+    if (!file || !this.studio.writer) {
+      return null;
+    }
+    try {
+      if (!file.goals) {
+        const analysis = this.run.files.length === 1 && this.run.modelText === this.studio.getText() ? this.studio.analysis : Analysis.of(file.text);
+        file.goals = ResultGoals.match(analysis, file.parsed.results);
+      }
+      const goal = file.goals[file.parsed.results.indexOf(item.result)];
+      return goal ? new GoalWriter(this.studio.writer).goal(goal) : null;
+    } catch (e) {
+      return null;
+    }
   }
 }
 // ----------------------------------------------------------------

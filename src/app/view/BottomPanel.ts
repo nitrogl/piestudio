@@ -64,8 +64,9 @@ class BottomPanel {
     this.$root.on("click", ".st-result", function() {
       panel.handlers.result(Number($(this).attr("data-index")));
     });
-    this.$root.on("change", ".st-trace-choice", function() {
-      panel.handlers.result(Number($(this).val()));
+    this.$root.on("click", ".st-trace-choice [data-index]", function(event) {
+      event.preventDefault();
+      panel.handlers.result(Number($(this).attr("data-index")));
     });
     this.$root.on("click", ".st-history-entry", function() {
       panel.handlers.jump(Number($(this).attr("data-index")));
@@ -190,7 +191,9 @@ class BottomPanel {
    *
    * @param {Object|null} view The trace, as built by TraceMapper, or null.
    * @param {Object|null} result The result it belongs to.
-   * @param {Object} options The selected step, the mode and the writer.
+   * @param {Object} options The selected step, the mode, the writer, and the
+   *   results that the head offers (choices: {index, goal}) with the one
+   *   shown (chosen).
    */
   setTrace(view: any, result: any, options: any) {
     const $pane = this.$root.find("[data-pane=\"trace\"]");
@@ -219,7 +222,8 @@ class BottomPanel {
     }
     const $head = $("<div class=\"st-trace-head\"></div>");
     $head.append($("<span class=\"st-verdict\"></span>").addClass(result.verdict === "true" ? "st-v-true" : result.verdict === "false" ? "st-v-false" : "st-v-other").text(OutputParser.verdictName(result.verdict)));
-    $head.append($("<span class=\"st-goal\"></span>").text(result.goal));
+    const chosen = (options.choices || []).find(choice => choice.index === options.chosen) || { goal: result.goal, tex: null };
+    $head.append(options.choices && options.choices.length > 1 ? this.traceChoice(options.choices, chosen) : $("<span class=\"st-trace-goal\"></span>").html(BottomPanel.goalHtml(chosen)));
     if (view) {
       $head.append($("<span class=\"st-muted st-trace-step\"></span>").text(this.stepText(view, options.step)));
       $head.append($("<button type=\"button\" class=\"btn btn-sm st-tool\" data-command=\"tracePrevious\"><i class=\"fas fa-chevron-up\"></i></button>").attr("title", I18n.t("Previous step")));
@@ -243,6 +247,36 @@ class BottomPanel {
         $pane.append($("<details></details>").append($("<summary></summary>").text(I18n.n("Derivation ({count} step)", "Derivation ({count} steps)", result.derivation.steps.length)), $list));
       }
     }
+  }
+
+  /**
+   * Builds the list that chooses the trace to show.
+   *
+   * @param {Array<Object>} choices The results: {index, goal, tex}.
+   * @param {Object} chosen The result shown.
+   * @return {jQuery} The list.
+   */
+  traceChoice(choices: any[], chosen: any): JQuery {
+    const $choice = $("<div class=\"dropdown st-trace-choice\"></div>");
+    const $button = $("<button type=\"button\" class=\"btn btn-sm dropdown-toggle st-trace-chosen\" data-bs-toggle=\"dropdown\"></button>")
+      .attr({ title: I18n.t("The attack trace to show"), "data-bs-popper-config": "{\"strategy\":\"fixed\"}", "aria-expanded": "false" })
+      .html(BottomPanel.goalHtml(chosen));
+    const $menu = $("<ul class=\"dropdown-menu st-trace-choices\"></ul>");
+    choices.forEach(choice => $menu.append($("<li></li>").append($("<a class=\"dropdown-item\" href=\"#\"></a>").attr("data-index", choice.index)
+      .toggleClass("active", choice === chosen).html(BottomPanel.goalHtml(choice)))));
+    return $choice.append($button, $menu);
+  }
+
+  /**
+   * Writes the goal of a result: its formula in the Design mode, its code
+   * otherwise.
+   *
+   * @param {Object} choice The result: {goal, tex}.
+   * @return {string} The HTML.
+   */
+  static goalHtml(choice: any): string {
+    return choice.tex && MathRenderer.fits(choice.tex) ? "<span class=\"st-math\">" + MathRenderer.html(choice.tex) + "</span>"
+      : "<span class=\"st-goal\">" + MathRenderer.escape(choice.goal) + "</span>";
   }
 
   /**

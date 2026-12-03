@@ -179,22 +179,23 @@ class DeclarationsPanel {
       });
       const limit = this.limits.get(group.title) || DeclarationsPanel.PAGE;
       const rows = matching.slice(0, limit).map(member => this.rowElement(analysis, member.decl, member.index, member.spec, options));
+      const implicit = group.kinds.includes("QueryDecl") && needle === "" ? this.implicitGoals(analysis, options) : [];
       const $group = $("<div class=\"st-group\"></div>").attr("data-title", group.title)
         .toggleClass("st-collapsed", this.collapsed.has(group.title));
       const $title = $("<div class=\"st-group-title\"></div>")
         .append("<i class=\"fas fa-chevron-down st-chevron\"></i>", "<i class=\"fas " + group.icon + "\"></i>",
-          $("<span></span>").text(I18n.t(group.title)), $("<span class=\"st-count\"></span>").text(matching.length));
+          $("<span></span>").text(I18n.t(group.title)), $("<span class=\"st-count\"></span>").text(matching.length + implicit.length));
       const kind = group.kinds[0];
       $title.append($("<button type=\"button\" class=\"st-group-add\"></button>").attr({ "data-kind": kind, title: I18n.t("Add") })
         .append("<i class=\"fas fa-plus\"></i>"));
-      const $list = $("<div class=\"st-decl-list\"></div>").append(rows).toggleClass("st-filtered", needle !== "");
+      const $list = $("<div class=\"st-decl-list\"></div>").append(rows, implicit).toggleClass("st-filtered", needle !== "");
       if (matching.length > rows.length) {
         $list.append($("<button type=\"button\" class=\"btn btn-sm btn-link st-more\"></button>")
           .text(I18n.t("Show more ({count} not shown)", { count: matching.length - rows.length })));
       }
-      if (members.length === 0) {
+      if (members.length === 0 && implicit.length === 0) {
         $list.append($("<div class=\"st-empty\"></div>").text(I18n.t("None yet")));
-      } else if (matching.length === 0) {
+      } else if (matching.length === 0 && implicit.length === 0) {
         $list.append($("<div class=\"st-empty\"></div>").text(I18n.t("None matches")));
       }
       $group.append($title, $list);
@@ -303,12 +304,13 @@ class DeclarationsPanel {
         html = null;
       }
     }
-    const keyword = $("<span class=\"st-decl-keyword\"></span>").text(spec.keyword || "");
+    const word = decl.kind === "LemmaDecl" && decl.keyword ? decl.keyword : spec.keyword || "";
+    const keyword = $("<span class=\"st-decl-keyword\"></span>").text(word);
     const $label = $("<span class=\"st-decl-label\"></span>");
     if (html) {
       $label.addClass("st-math").html(html);
     } else {
-      $label.addClass("st-code").text(DeclarationsPanel.summary(source, spec.keyword));
+      $label.addClass("st-code").text(DeclarationsPanel.summary(source, word));
     }
     $row.append(keyword, $label);
     for (const option of (decl.options || []).map(o => o.name && o.name.name).filter(Boolean)) {

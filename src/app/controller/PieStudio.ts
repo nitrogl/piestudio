@@ -123,6 +123,7 @@ class PieStudio {
   start() {
     // The page is translated before the views copy any of its texts
     I18n.start(PieStudio.loadPreference("language", "auto"), PieStudio.loadPreference("translations", {}));
+    StudioLog.start(PieStudio.VERSION);
     this.dialogs = new Dialogs({ modal: "#st-modal" });
     this.menu = new ContextMenu();
     this.actionDialog = new ActionDialog({ dialogs: this.dialogs });
@@ -213,6 +214,7 @@ class PieStudio {
     if (linked) {
       this.openLinkedModel(linked);
     }
+    StudioLog.watch(this.history);
     // I let the browser optimise the engine while the user reads the model
     setTimeout(() => this.verifier.warmUp(), 1500);
     this.tools.updateMenus();
@@ -234,6 +236,7 @@ class PieStudio {
     this.flipped = new Set();
     this.verifier.reset();
     this.refresh({ selection: { start: 0, end: 0 } });
+    StudioLog.add("model", fileName + ", " + I18n.n("{count} line", "{count} lines", text.split("\n").length));
     if (announce) {
       const errors = this.analysis.errors.length;
       Toast.show(errors ? I18n.n("Opened {file}: {count} problem to fix.", "Opened {file}: {count} problems to fix.", errors, { file: fileName })
@@ -550,6 +553,14 @@ class PieStudio {
 
       case "renameFile":
         this.renameFile();
+        break;
+
+      case "saveLog":
+        StudioLog.save();
+        break;
+
+      case "clearLog":
+        StudioLog.ask(this.dialogs);
         break;
         
       case "export":
@@ -1403,7 +1414,11 @@ class PieStudio {
    * @param {boolean} draw True to redraw now.
    */
   setMode(mode: string, draw: boolean = true) {
+    const before = this.mode;
     this.mode = mode === "expert" ? "expert" : "design";
+    if (draw && before !== this.mode) {
+      StudioLog.add("view", this.mode === "expert" ? I18n.t("Expert mode") : I18n.t("Design mode"));
+    }
     PieStudio.savePreference("mode", this.mode);
     $("[data-command=\"mode\"][data-mode]").removeClass("active").filter("[data-mode=\"" + this.mode + "\"]").addClass("active");
     $("body").attr("data-mode", this.mode);
@@ -1580,6 +1595,7 @@ class PieStudio {
     }).then(name => {
       if (name) {
         const base = name.toLowerCase().endsWith(extension.toLowerCase()) ? name.slice(0, name.length - extension.length) : name;
+        StudioLog.add("model", I18n.t("Renamed {old} to {file}", { old: this.fileName, file: base + extension }));
         this.fileName = base + extension;
         this.updateChrome();
         this.autosave();
@@ -1605,6 +1621,7 @@ class PieStudio {
    * @param {string} type The media type.
    */
   static download(name: string, content: string | Uint8Array, type: string = "text/plain") {
+    StudioLog.add("file", I18n.t("Saved {file}", { file: name }));
     const url = URL.createObjectURL(new Blob([content as BlobPart], { type: type }));
     const link = document.createElement("a");
     link.href = url;

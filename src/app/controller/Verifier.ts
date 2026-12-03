@@ -121,6 +121,7 @@ class Verifier {
       , started: Date.now()
       , modelText: studio.getText()
     };
+    StudioLog.add("verify", I18n.t("Verifying {files}", { files: files.map(file => file.name).join(", ") }));
     // The time goes on even when ProVerif says nothing
     this.ticker = setInterval(() => this.refreshRun(), 1000);
     this.updateButtons();
@@ -257,6 +258,8 @@ class Verifier {
     }
     this.updateButtons();
     this.refreshRun();
+    run.results.forEach(item => StudioLog.add("result", (item.fileName ? item.fileName + ": " : "") + item.result.goal + ": " + OutputParser.verdictName(item.result.verdict)));
+    StudioLog.add("verify", I18n.t("{seconds} s, {size} MB", { seconds: (run.ms/1000).toFixed(1), size: Math.round(run.memory/1048576) }));
     const kind = run.status === "done" ? (counts.false ? "warning" : "success") : run.status === "cancelled" ? "info" : "error";
     Toast.show(run.message, kind, 5000);
     const attack = run.results.findIndex(item => item.result.verdict === "false" && item.result.trace);

@@ -309,13 +309,13 @@ class BottomPanel {
   }
 
   /**
-   * Lists the steps of the history.
+   * Lists the steps of the history, under the bar of the log.
    *
    * @param {Array<Object>} entries The steps: label, time and whether each
    *   is applied (done) or undone.
    */
   setHistory(entries: any[]) {
-    const $pane = this.$root.find("[data-pane=\"history\"]").empty();
+    const $pane = this.$root.find("[data-pane=\"history\"]").empty().append(StudioLog.bar());
     const $list = $("<div class=\"st-history\"></div>");
     entries.forEach((entry, i) => {
       const $row = $("<div class=\"st-history-entry\"></div>").attr("data-index", i)

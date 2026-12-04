@@ -54,6 +54,11 @@ div.credits-logo {
   float: left;
 }
 
+.st-math-preview {
+  border-left: 3px solid var(--st-accent);
+  padding-left: 14px;
+}
+
 /*
  * File name
  */

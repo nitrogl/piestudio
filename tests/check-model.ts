@@ -60,6 +60,21 @@ program = pie.ProcessEditor.removeAction(analysis.program, body, "then");
 text = pie.ModelEditor.applyProgram(analysis, program);
 check(text === handshake, "remove it: the model is back as it was");
 
+// New channels: public ones as channel c., private ones as free c: channel
+// [private]., after the names of the model, and an output on a new channel
+// that declares it in the same text
+analysis = pie.Analysis.of(handshake);
+const publicChannel = pie.ModelEditor.insertDecl(analysis, pie.ModelEditor.channelDecl(["net"], false)).text;
+const privateChannels = pie.ModelEditor.insertDecl(analysis, pie.ModelEditor.channelDecl(["link", "wire"], true)).text;
+const withChannels = pie.Analysis.of(privateChannels);
+const declaredAt = name => withChannels.program.decls.findIndex(decl => decl.names && decl.names.some(item => item.name === name));
+const lastName = Math.max(...analysis.program.decls.map((decl, index) => (decl.kind === "FreeDecl" || decl.kind === "ChannelDecl" || decl.kind === "ConstDecl" ? index : -1)));
+program = pie.ProcessEditor.insertBefore(analysis.program, body.concat(["next"]), pie.ProcessEditor.makeAction("Out", { chan: "net", msg: "pkA" }));
+const sent = pie.ModelEditor.insertDecl(pie.Analysis.of(pie.ModelEditor.applyProgram(analysis, program)), pie.ModelEditor.channelDecl(["net"], false)).text;
+check(/\nchannel net\.\n/.test(publicChannel) && pie.Analysis.of(publicChannel).errors.length === 0 && /\nfree link, wire: channel \[private\]\.\n/.test(privateChannels)
+  && withChannels.errors.length === 0 && withChannels.global("wire").private === true && declaredAt("link") === lastName + 1 && /out\(c, pkA\);\s*out\(net, pkA\);/.test(sent) && pie.Analysis.of(sent).errors.length === 0,
+  "new channels: channel net., free link, wire: channel [private]. after the names, an output on net with its declaration");
+
 // Goals that ProVerif verifies in separate runs
 const mixed = pie.Analysis.of(example("mixed-goals.pv"));
 const plan = pie.ExportPlanner.plan(mixed, { fileName: "mixed-goals.pv" });
@@ -135,6 +150,29 @@ const declared = pie.Analysis.of(typedModel).program.decls.slice(2).map(decl => 
 check(declared.every(tex => tex && /\\htmlClass\{st-type\}\{\\mathsf\{key\}\}/.test(tex)) && /\\forall m\{:\}/.test(declared[0]) && /\\rightarrow/.test(declared[0]),
   "types in reductions, equations, predicates and letfun, framed: " + declared[0]);
 check(/\\leftarrow/.test(writer.action(letAction)), "let x = M as x <- M: " + writer.action(letAction));
+const goalModel = "type key.\nfree c: channel.\nfree s, w: bitstring [private].\nevent beginA(bitstring).\nevent endB(bitstring).\nevent e0(bitstring).\n"
+  + "query attacker(s).\nquery x: bitstring; event(endB(x)) ==> event(beginA(x)).\nquery x: bitstring; inj-event(endB(x)) ==> inj-event(beginA(x)).\n"
+  + "query x: bitstring; event(e0(x)) ==> (event(endB(x)) ==> event(beginA(x))).\nquery k: key; attacker(k) phase 1.\nnoninterf s.\nweaksecret w.\n"
+  + "process new k: key; out(c, k)\n";
+const goalAnalysis = pie.Analysis.of(goalModel);
+const goalWriter = conventions => new pie.LatexWriter(pie.NotationTable.build(goalAnalysis, { conventions: new pie.Conventions(conventions) }));
+const goalsOf = conventions => goalAnalysis.program.decls.filter(decl => /Query|NonInterf|WeakSecret/.test(decl.kind))
+  .map(decl => goalWriter(conventions).declaration(decl).split("\\allowbreak ").join("").replace(/ +/g, " ").trim());
+const goals = goalsOf({});
+const known = goalsOf({ traces: "\\forall t.\\ {#1}", knowledge: "\\mathsf{Know}(t)" });
+const sides = new pie.GoalWriter(goalWriter({})).biprocess();
+check(goals[0] === "\\forall t \\in \\mathcal{T}(\\pi).\\; s \\notin \\mathcal{K}_{\\mathcal{A}}(t)"
+  && goals[1].endsWith("\\mathsf{endB}(x) \\in t \\Longrightarrow \\mathsf{beginA}(x) \\in t")
+  && goals[2].includes("\\exists \\phi \\colon \\mathbb{N} \\hookrightarrow \\mathbb{N}") && goals[2].endsWith("t_{i} = \\mathsf{endB}(x) \\Longrightarrow t_{\\phi(i)} = \\mathsf{beginA}(x)")
+  && goals[3].endsWith("\\mathsf{e0}(x) \\in t \\Longrightarrow \\exists i.\\ t_{i} = \\mathsf{endB}(x) \\land \\left(\\exists j \\leq i.\\ t_{j} = \\mathsf{beginA}(x)\\right)")
+  && goals[4].endsWith(".\\ k \\notin \\mathcal{K}^{1}_{\\mathcal{A}}(t)")
+  && goals[5] === "\\forall M, N.\\ \\pi\\{{}^{M}\\!/_{s}\\} \\approx \\pi\\{{}^{N}\\!/_{s}\\}"
+  && goals[6].startsWith("\\pi \\mid \\mathsf{phase}\\ 1.\\ \\mathsf{out}_{c}(w) \\approx")
+  && known[0] === "\\forall t.\\ s \\notin \\mathsf{Know}(t)" && sides === "\\pi|_{\\mathsf{diff}[x, y] \\rightarrow x} \\approx \\pi|_{\\mathsf{diff}[x, y] \\rightarrow y}",
+  "the goals as properties of the traces, or equivalences, with the conventions: " + goals[0] + "; " + goals[2] + "; " + goals[5]);
+const pair = pie.Analysis.of("free s, w: bitstring [private].\nquery attacker(s); attacker(w).\nprocess 0\n");
+const lines = new pie.LatexWriter(pie.NotationTable.build(pair, { pp: "", conventions: new pie.Conventions() })).declaration(pair.program.decls[1]);
+check(lines.split(" \\\\ ").length === 2 && lines.includes("w \\notin"), "the goals of one declaration, one per line: " + lines);
 
 // The style of CryptoVerif for new and let, which ProVerif reads too
 const head = node => pie.PvPrinter.head(node);

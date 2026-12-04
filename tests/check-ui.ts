@@ -28,7 +28,7 @@ import os from "node:os";
 import path from "node:path";
 import { root, checker } from "./load.ts";
 
-declare const PieStudio: any, I18n: any, TikzWriter: any, $: any, bootstrap: any;
+declare const PieStudio: any, Examples: any, I18n: any, TikzWriter: any, $: any, bootstrap: any;
 
 const { check, failures } = checker();
 const subject = process.argv[2] || "";
@@ -116,6 +116,16 @@ async function step(label: string, body: (() => Promise<boolean | string>)) {
     await page.waitForSelector("#st-modal:not(.show)", { state: "attached" });
     await page.waitForFunction(() => !document.querySelector(".modal-backdrop"));
   };
+  const grip = () => page.evaluate(() => {
+    const handle = document.querySelector("#diagram-pane > .ui-resizable-e");
+    const r = handle.getBoundingClientRect();
+    for (let y = r.bottom - 20; y > r.top + 20; y -= 20) {
+      if (document.elementFromPoint(r.left + r.width/2, y) === handle) {
+        return { x: r.left + r.width/2, y: y };
+      }
+    }
+    return null;
+  });
   const verified = () => page.waitForFunction(() => !document.querySelector("#verify-button").classList.contains("btn-danger"), null, { timeout: 120000 })
     .then(() => page.waitForTimeout(300));
   // Saves the settings, which load the page again when the language changes
@@ -124,6 +134,16 @@ async function step(label: string, body: (() => Promise<boolean | string>)) {
     await page.waitForFunction(() => typeof PieStudio !== "undefined" && PieStudio.instance !== null && PieStudio.instance.model !== null, null, { timeout: 30000 });
     await page.waitForTimeout(500);
   };
+  await step("a first opening starts with a new model, and the next ones with the last model", async () => {
+    const first = await page.evaluate(() => ({ text: PieStudio.getInstance().getText(), file: PieStudio.getInstance().fileName, blank: PieStudio.blank() }));
+    await page.evaluate(() => PieStudio.getInstance().openExample(Examples.LIST[0].id));
+    await page.waitForTimeout(1200);
+    await page.goto(url);
+    await page.waitForTimeout(1200);
+    const next = await page.evaluate(() => ({ text: PieStudio.getInstance().getText(), file: PieStudio.getInstance().fileName, source: Examples.LIST[0].source, example: Examples.LIST[0].file }));
+    return first.text === first.blank && first.file === "untitled.pv" && next.text === next.source && next.file === next.example ? first.file + ", then " + next.file : false;
+  });
+
   const original = await text();
 
   await step("the example is drawn", async () => {
@@ -159,6 +179,37 @@ async function step(label: string, body: (() => Promise<boolean | string>)) {
     await page.locator("#st-modal .modal-footer .btn-primary").click();
     await modalHidden();
     return /out\(c, pkA\);\s*new nonce: bitstring;\s*in\(c/.test(await text());
+  });
+
+  await step("new channels, public or private: from the declarations, and with an output on a channel that the model does not know", async () => {
+    const before = await text();
+    await page.locator(".st-group[data-title='Names and channels'] .st-group-add").click();
+    await page.locator(".st-context-menu .dropdown-item", { hasText: "Channel" }).first().click();
+    await modalShown();
+    await page.locator("#st-modal [data-key=names]").fill("link");
+    await page.locator("#st-modal [data-key=private]").check();
+    await page.waitForTimeout(400);
+    const preview = await page.locator("#st-modal .st-code-preview").innerText();
+    await page.locator("#st-modal .modal-footer .btn-primary").click();
+    await modalHidden();
+    const declared = await text();
+    await page.locator(".st-lane-macro .st-block.st-k-out > .st-block-head").first().dblclick();
+    await modalShown();
+    await page.locator("#st-modal [data-key=chan]").fill("net");
+    await page.waitForTimeout(400);
+    const offered = await page.locator("#st-modal .st-new-channel").isVisible();
+    const choices = await page.locator("#st-modal .st-new-channel code").allInnerTexts();
+    await page.locator("#st-modal .st-new-channel input[value=private]").check();
+    await page.locator("#st-modal .modal-footer .btn-primary").click();
+    await modalHidden();
+    const sent = await text();
+    const label = await page.evaluate(() => PieStudio.getInstance().history.done.slice(-1)[0].label);
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("Control+z");
+    const back = await text();
+    return preview === "free link: channel [private]." && /\nfree link: channel \[private\]\.\n/.test(declared) && offered && choices.join("|") === "channel net.|free net: channel [private].|"
+      && /\nfree net: channel \[private\]\.\n/.test(sent) && /out\(net, pkA\)/.test(sent) && label === "Edit out, and the channel net" && back === before
+      ? preview + "; " + label : false;
   });
 
   await step("verify and follow the attack trace, which stays where it is", async () => {
@@ -234,6 +285,83 @@ async function step(label: string, body: (() => Promise<boolean | string>)) {
     return dragging && !moved.still && moved.left === 90 && moved.top === 60 ? "moved by " + moved.left + " and " + moved.top + " px" : false;
   });
 
+  await step("the settings saved as they are keep the light theme, and a field that the form lacks keeps its value", async () => {
+    const theme = () => page.evaluate(() => document.documentElement.getAttribute("data-bs-theme"));
+    if (await theme() !== "light") {
+      await page.evaluate(() => PieStudio.getInstance().command("theme"));
+    }
+    await page.evaluate(() => PieStudio.getInstance().command("settings"));
+    await modalShown();
+    await page.locator("#st-modal [data-key=extraArgs]").evaluate(field => field.remove());
+    await page.locator("#st-modal .modal-footer .btn-primary").click();
+    await modalHidden();
+    const saved = await theme();
+    const stored = await page.evaluate(() => localStorage.getItem("piestudio.theme"));
+    const args = await page.evaluate(() => PieStudio.getInstance().settings.extraArgs);
+    await page.evaluate(() => PieStudio.getInstance().command("theme"));
+    return saved === "light" && stored === "\"light\"" && args === "" ? "light, after saving the settings, the extra arguments still none" : false;
+  });
+
+  await step("a larger interface (130%): the lines and the arrows on their blocks, a border and a menu under the pointer", async () => {
+    const size = async percent => {
+      await page.evaluate(() => PieStudio.getInstance().command("settings"));
+      await modalShown();
+      await page.locator("#st-modal [data-tab=theme]").click();
+      await page.locator("#st-modal input[type=range]").fill(String(percent));
+      await page.locator("#st-modal .modal-footer .btn-primary").click();
+      await modalHidden();
+      await page.waitForTimeout(400);
+    };
+    const placed = () => page.evaluate(() => {
+      const heads = Array.from(document.querySelectorAll(".st-canvas .st-block > .st-block-head")).map(head => head.getBoundingClientRect());
+      const screen = (path, x, y) => new DOMPoint(x, y).matrixTransform(path.getScreenCTM());
+      const lines = document.querySelector("svg.st-lines path");
+      const first = lines && lines.getAttribute("d") ? lines.getAttribute("d").match(/-?[\d.]+/g).map(Number) : null;
+      const start = first ? screen(lines, first[0], first[1]) : null;
+      const arrows = Array.from(document.querySelectorAll("svg.st-arrows path.st-message")).map(path => {
+        const d = path.getAttribute("d").match(/-?[\d.]+/g).map(Number);
+        const end = screen(path, d[0], d[1]);
+        return heads.some(r => Math.abs(r.top + r.height/2 - end.y) <= 1.5 && Math.min(Math.abs(r.left - end.x), Math.abs(r.right - end.x)) <= 1.5);
+      });
+      return { lifeline: !!start && heads.some(r => Math.abs(r.left + r.width/2 - start.x) <= 1.5 && Math.abs(r.bottom - start.y) <= 1.5), arrows: arrows.length, placed: arrows.filter(Boolean).length };
+    });
+    await size(130);
+    const zoom = await page.evaluate(() => document.body.style.zoom);
+    const drawn = await placed();
+    const handle = await grip();
+    const before = await page.locator("#code-pane").boundingBox();
+    await page.mouse.move(handle.x, handle.y);
+    await page.mouse.down();
+    await page.mouse.move(handle.x - 100, handle.y, { steps: 8 });
+    await page.mouse.up();
+    const after = await page.locator("#code-pane").boundingBox();
+    const head = await page.locator(".st-canvas .st-block > .st-block-head").first().boundingBox();
+    await page.mouse.click(head.x + 20, head.y + head.height/2, { button: "right" });
+    const menu = await page.locator(".st-context-menu.show").boundingBox();
+    await page.evaluate(() => document.querySelector(".st-context-menu").classList.remove("show"));
+    await size(100);
+    const moved = Math.round(before.x - after.x);
+    const fine = zoom === "1.3" && drawn.lifeline && drawn.placed === drawn.arrows && Math.abs(moved - 100) <= 2 && Math.abs(menu.x - head.x - 20) <= 2 && Math.abs(menu.y - head.y - head.height/2) <= 2;
+    return fine ? "the lifelines and " + drawn.placed + " arrows on their blocks, the border moved " + moved + " px for 100, the menu at the pointer" : false;
+  });
+
+  await step("a narrower window keeps the code next to the diagram, in the same proportion", async () => {
+    const widths = () => page.evaluate(() => ({ diagram: document.querySelector("#diagram-pane").getBoundingClientRect().width, code: document.querySelector("#code-pane").getBoundingClientRect().width }));
+    const handle = await grip();
+    await page.mouse.move(handle.x, handle.y);
+    await page.mouse.down();
+    await page.mouse.move(handle.x + 150, handle.y, { steps: 8 });
+    await page.mouse.up();
+    const wide = await widths();
+    await page.setViewportSize({ width: 1000, height: 950 });
+    await page.waitForTimeout(400);
+    const narrow = await widths();
+    await page.setViewportSize({ width: 1500, height: 950 });
+    await page.waitForTimeout(400);
+    const share = part => part.diagram/(part.diagram + part.code);
+    return narrow.code > 150 && Math.abs(share(wide) - share(narrow)) < 0.02 ? "the code " + Math.round(wide.code) + " px wide, then " + Math.round(narrow.code) + " px in a window of 1000 px" : false;
+  });
+
   await step("goals that need separate runs: verified in parallel, exported as several files", async () => {
     await page.evaluate(() => PieStudio.getInstance().openExample("mixed-goals"));
     await page.waitForTimeout(500);
@@ -276,6 +404,145 @@ async function step(label: string, body: (() => Promise<boolean | string>)) {
       PieStudio.getInstance().settings.maxMemoryMB = 1024;
     });
     return /no limit/.test(status) && !/Stopped/.test(status) ? status.replace(/\s+/g, " ") : false;
+  });
+
+  await step("a trace against a passive attacker: the messages from process to process, and the copies that the attacker overhears", async () => {
+    const model = fs.readFileSync(path.join(root, "tests", "models", "passive-attacker.pv"), "utf8");
+    await page.evaluate(model => PieStudio.getInstance().load(model, "passive-attacker.pv", "", false), model);
+    await page.click("#verify-button");
+    await verified();
+    await page.locator(".st-tab[data-tab=results]").click();
+    await page.locator(".st-result").nth(1).click();
+    await page.waitForTimeout(300);
+    const chart = await page.evaluate(() => {
+      const pane = document.querySelector("[data-pane=trace]");
+      const attacker = pane.querySelector(".st-msc-lane.st-msc-attacker");
+      const life = pane.querySelector("line.st-msc-life.st-msc-attacker");
+      const x = Number(life.getAttribute("x1"));
+      const lives = Array.from(pane.querySelectorAll("line.st-msc-life")).map(line => Number(line.getAttribute("x1")));
+      const taps = Array.from(pane.querySelectorAll("line.st-msc-tap")).map(line => ({ from: Number(line.getAttribute("x1")), to: Number(line.getAttribute("x2")) }));
+      return { lanes: pane.querySelectorAll(".st-msc-lane").length, name: attacker.textContent.trim(), passive: attacker.classList.contains("st-passive") && life.classList.contains("st-passive")
+        , messages: pane.querySelectorAll("line.st-msc-message").length, notes: pane.querySelectorAll(".st-msc-note").length
+        , taps: taps.filter(tap => Math.abs(tap.to - x) <= 4 && tap.from !== x && lives.includes(tap.from)).length, all: taps.length };
+    });
+    return chart.lanes === 4 && chart.name === "Passive attacker" && chart.passive && chart.messages === 3 && chart.notes === 0 && chart.all === 2 && chart.taps === 2
+      ? chart.messages + " messages between 3 processes, " + chart.taps + " of them overheard by the " + chart.name.toLowerCase() : false;
+  });
+
+  await step("the list in the head of the trace chooses the trace to show, by its code in the Expert mode and its formula in the Design mode", async () => {
+    const shown = () => page.evaluate(() => ({ lanes: document.querySelectorAll("[data-pane=trace] .st-msc-lane").length
+      , chosen: document.querySelector(".st-trace-choices .dropdown-item.active").getAttribute("data-index")
+      , selected: document.querySelector(".st-result.st-selected").getAttribute("data-index") }));
+    const choose = async index => {
+      await page.locator(".st-trace-chosen").click();
+      await page.locator(".st-trace-choices .dropdown-item").nth(index).click();
+      await page.waitForTimeout(300);
+    };
+    const labels = () => page.evaluate(() => Array.from(document.querySelectorAll(".st-trace-chosen, .st-trace-choices .dropdown-item")).map(item => {
+      const html = item.querySelector(".katex-html");
+      return html ? "math:" + html.textContent.replace(/[\s\u200b]+/g, "") : "code:" + item.textContent.trim();
+    }));
+    await page.evaluate(() => PieStudio.getInstance().setMode("expert"));
+    const offered = await page.locator(".st-trace-choices .dropdown-item").count();
+    await choose(0);
+    const first = await shown();
+    await choose(1);
+    const second = await shown();
+    const code = await labels();
+    await page.evaluate(() => PieStudio.getInstance().setMode("design"));
+    const math = await labels();
+    const knows = "math:\u2200t\u2208T(\u03c0).s\u2208/KA(t)";
+    return offered === 2 && first.chosen === "0" && first.selected === "0" && first.lanes === 3 && second.chosen === "1" && second.selected === "1" && second.lanes === 4
+      && code.join("|") === "code:not event(accepted(s[]))|code:not attacker(s[])|code:not event(accepted(s[]))" && math.length === 3 && math[1] === knows && math.every(label => label.startsWith("math:"))
+      ? offered + " traces: " + first.lanes + " lifelines, then " + second.lanes + "; " + code[1].slice(5) + " in the Expert mode, " + math[1].slice(5) + " in the Design mode" : false;
+  });
+
+  await step("the security goals as properties of the traces, in the notation of View, Notation", async () => {
+    await page.evaluate(() => PieStudio.getInstance().setMode("design"));
+    const goals = () => page.evaluate(() => Array.from(document.querySelectorAll(".st-group[data-title='Security goals'] .st-decl .st-decl-label")).map(label => {
+      const html = label.querySelector(".katex-html");
+      return { math: !!html && !label.querySelector(".katex-error"), text: html ? html.textContent.replace(/\s+/g, "") : "" };
+    }));
+    const notation = async value => {
+      await page.evaluate(() => PieStudio.getInstance().command("settings"));
+      await modalShown();
+      await page.locator("#st-modal [data-tab=notation]").click();
+      await page.locator("#st-modal [data-convention=knowledge]").fill(value);
+      await page.locator("#st-modal .modal-footer .btn-primary").click();
+      await modalHidden();
+      await page.waitForTimeout(300);
+    };
+    const before = await goals();
+    await notation("\\mathsf{Know}(t)");
+    const after = await goals();
+    await notation("\\mathcal{K}_{\\mathcal{A}}(t)");
+    const restored = await goals();
+    return before.length === 2 && before.every(goal => goal.math) && before[0].text.startsWith("\u2200t\u2208T(\u03c0).s\u2208/KA")
+      && after[0].text.includes("Know(t)") && restored[0].text === before[0].text ? before[0].text + "; " + after[0].text : false;
+  });
+
+  await step("the file is renamed by a click on its name, or from the File menu, and keeps its extension", async () => {
+    const before = await page.locator("#file-name").innerText();
+    const rename = async (open, name) => {
+      await open();
+      await modalShown();
+      await page.locator("#st-modal input.form-control").fill(name);
+      await page.keyboard.press("Enter");
+    };
+    await rename(() => page.locator("#file-name").click(), "a/b");
+    const refused = await page.locator("#st-modal input.is-invalid").count();
+    await page.locator("#st-modal input.form-control").fill("renamed");
+    await page.keyboard.press("Enter");
+    await modalHidden();
+    const renamed = await page.locator("#file-name").innerText();
+    const title = await page.title();
+    await rename(async () => {
+      await page.locator(".st-menu-button", { hasText: "File" }).click();
+      await page.locator(".dropdown-item[data-command=renameFile]").click();
+    }, before);
+    await modalHidden();
+    const back = await page.locator("#file-name").innerText();
+    return refused === 1 && renamed === "renamed.pv" && title.includes("renamed.pv") && back === before ? before + ", renamed.pv, then " + back : false;
+  });
+
+  await step("a syntax error turns the whole diagram red, with the reason above it, until the code reads again", async () => {
+    const state = () => page.evaluate(() => {
+      const pane = document.querySelector("#diagram-pane");
+      const tint = getComputedStyle(pane.querySelector(".st-diagram-body"), "::after");
+      return { broken: pane.classList.contains("st-broken"), banner: getComputedStyle(document.querySelector("#diagram-stale")).display !== "none", tint: tint.content === "none" ? "" : tint.backgroundColor };
+    });
+    await page.evaluate(() => {
+      const studio = PieStudio.getInstance();
+      studio.commit(studio.getText() + "\n( ( (\n", "A syntax error");
+    });
+    await page.waitForFunction(() => document.querySelector("#diagram-pane").classList.contains("st-broken"), null, { timeout: 5000 });
+    const broken = await state();
+    await page.evaluate(() => PieStudio.getInstance().command("undo"));
+    await page.waitForFunction(() => !document.querySelector("#diagram-pane").classList.contains("st-broken"), null, { timeout: 5000 });
+    const mended = await state();
+    return broken.banner && /^rgba\(\d+, \d+, \d+, 0\.\d+\)$/.test(broken.tint) && !mended.banner && mended.tint === "" ? "tinted " + broken.tint + ", then clear again" : false;
+  });
+
+  await step("the log of the work stays in the browser, the History tab and the File menu save it, and the History tab clears it", async () => {
+    await page.locator(".st-tab[data-tab=history]").click();
+    const bar = await page.evaluate(() => ({ note: document.querySelector("[data-pane=history] .st-log-note").textContent.trim(), count: document.querySelector("[data-pane=history] .st-log-count").textContent }));
+    const [fromTab] = await Promise.all([page.waitForEvent("download"), page.locator("[data-pane=history] [data-command=saveLog]").click()]);
+    const text = fs.readFileSync(await fromTab.path(), "utf8");
+    await page.locator(".st-menu-button", { hasText: "File" }).click();
+    const [fromMenu] = await Promise.all([page.waitForEvent("download"), page.locator(".dropdown-item[data-command=saveLog]").click()]);
+    const kinds = new Set(text.split("\n").slice(3).map(line => line.split(/ +/)[3]).filter(Boolean));
+    const stored = await page.evaluate(() => JSON.parse(localStorage.getItem("piestudio.log")).length);
+    await page.locator(".st-tab[data-tab=history]").click();
+    await page.locator("[data-pane=history] [data-command=clearLog]").click();
+    await modalShown();
+    await page.locator("#st-modal .modal-footer .btn-primary").click();
+    await modalHidden();
+    const cleared = await page.evaluate(() => ({ stored: localStorage.getItem("piestudio.log"), count: document.querySelector("[data-pane=history] .st-log-count").textContent }));
+    return /stays in this browser/.test(bar.note) && /^\d+ entries$/.test(bar.count) && /^piestudio-log-\d{4}-\d\d-\d\d-\d{4}\.txt$/.test(fromTab.suggestedFilename())
+      && /^piestudio-log-/.test(fromMenu.suggestedFilename()) && /^Log of PieStudio, saved on /.test(text) && /kept in the browser only/.test(text)
+      && ["session", "model", "edit", "verify", "result"].every(kind => kinds.has(kind)) && /  model +Renamed passive-attacker\.pv to renamed\.pv$/m.test(text) && stored > 10
+      && cleared.stored === "[]" && cleared.count === "0 entries"
+      ? fromTab.suggestedFilename() + ": " + [...kinds].join(", ") + "; then cleared" : false;
   });
 
   await step("a symmetric party with its mirrored copy", async () => {
@@ -340,6 +607,7 @@ async function step(label: string, body: (() => Promise<boolean | string>)) {
   await page.evaluate(() => localStorage.clear());
   await page.goto(url);
   await page.waitForTimeout(2000);
+  await page.evaluate(() => PieStudio.getInstance().openExample(Examples.LIST[0].id));
 
   await step("refactoring in a selection, applied once", async () => {
     const range = await page.evaluate(() => {
@@ -517,6 +785,7 @@ async function step(label: string, body: (() => Promise<boolean | string>)) {
     local.on("pageerror", error => errors.push("file: " + error.message));
     await local.goto("file://" + path.join(folder, "index.html"));
     await local.waitForTimeout(1500);
+    await local.evaluate(() => PieStudio.getInstance().openExample(Examples.LIST[0].id));
     await local.keyboard.press("F5");
     await local.waitForFunction(() => /goals?:/.test((document.querySelector(".st-run-status") || {}).textContent || ""), null, { timeout: 120000 });
     const status = await local.locator(".st-run-status").innerText();

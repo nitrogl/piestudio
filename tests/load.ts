@@ -23,8 +23,8 @@ const CLASSES: string[] = [
   , "js/app/language/PvPrinter", "js/app/language/Scope", "js/app/language/PvSettings", "js/app/language/MacroExpander"
   , "js/app/language/QueryChecker", "js/app/language/PvChecker", "js/app/language/Modifiers", "js/app/language/PvExplain", "js/app/language/PvLanguage"
   , "js/app/model/Analysis", "js/app/model/ModelEditor", "js/app/model/ProcessEditor", "js/app/model/ExportPlanner", "js/app/model/DeclSpecs"
-  , "js/app/model/DiagramModel", "js/app/model/Examples", "js/app/notation/LatexWriter", "js/app/notation/TraceWriter", "js/app/engine/OutputParser"
-  , "js/app/engine/TraceMapper", "js/app/engine/TraceNames", "js/app/model/RefactorSession", "js/app/model/ReportWriter"
+  , "js/app/model/DiagramModel", "js/app/model/Examples", "js/app/notation/LatexWriter", "js/app/notation/GoalWriter", "js/app/notation/TraceWriter", "js/app/engine/OutputParser"
+  , "js/app/engine/TraceMapper", "js/app/engine/TraceNames", "js/app/engine/ResultGoals", "js/app/model/RefactorSession", "js/app/model/ReportWriter"
 ];
 
 /**

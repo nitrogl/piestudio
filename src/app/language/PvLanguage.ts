@@ -67,8 +67,8 @@ class PvLanguage {
         , attackerPassiveColor: "#e8870b"
         
           // The builtin types of ProVerif
-        , "type:bitstring": "\\{0,1\\}^*"
-        , "type:bool": "\\mathbb{B}"
+        , "type:bitstring": "\\{0,1\\}^\\star"
+        , "type:bool": "\\{0,1\\}"
         , "type:nat": "\\mathbb{N}"
         , "type:channel": "\\mathcal{C}" // this is my way
       }

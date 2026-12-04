@@ -32,16 +32,16 @@ msgstr ""
 "Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
 "X-Language-Name: \n"
 
-#: index.html:20 index.html:82 src/app/controller/PieStudio.ts:1540
+#: index.html:20 index.html:84 src/app/controller/PieStudio.ts:1581
 msgid "About PieStudio"
 msgstr ""
 
 #: index.html:23
-msgid "Model file"
+msgid "Model file: click to rename it"
 msgstr ""
 
 #: index.html:27 src/app/model/ReportWriter.ts:46
-#: src/app/view/BottomPanel.ts:170
+#: src/app/view/BottomPanel.ts:174
 msgid "File"
 msgstr ""
 
@@ -66,336 +66,348 @@ msgid "Ctrl+S"
 msgstr ""
 
 #: index.html:32
+msgid "Rename the model..."
+msgstr ""
+
+#: index.html:33
 msgid "Export for ProVerif..."
 msgstr ""
 
-#: index.html:32
+#: index.html:33
 msgid "Ctrl+E"
 msgstr ""
 
-#: index.html:33 src/app/view/DeclarationsPanel.ts:242
+#: index.html:34 src/app/view/DeclarationsPanel.ts:243
 msgid "Open a library (.pvl)..."
 msgstr ""
 
-#: index.html:34
+#: index.html:35
 msgid "LaTeX of the protocol (TikZ)..."
 msgstr ""
 
 #: index.html:36
+msgid "Save the log of your work..."
+msgstr ""
+
+#: index.html:36
+msgid "The log stays in this browser until you save it"
+msgstr ""
+
+#: index.html:38
 msgid "Examples"
 msgstr ""
 
-#: index.html:41 studio-core/src/text/EditHistory.ts:57
-#: src/app/controller/PieStudio.ts:1102 src/app/controller/PieStudio.ts:1274
+#: index.html:43 studio-core/src/text/EditHistory.ts:57
+#: src/app/controller/PieStudio.ts:1139 src/app/controller/PieStudio.ts:1311
 msgid "Edit"
 msgstr ""
 
-#: index.html:43
+#: index.html:45
 msgid "Undo"
 msgstr ""
 
-#: index.html:43
+#: index.html:45
 msgid "Ctrl+Z"
 msgstr ""
 
-#: index.html:44
+#: index.html:46
 msgid "Redo"
 msgstr ""
 
-#: index.html:44
+#: index.html:46
 msgid "Ctrl+Shift+Z"
 msgstr ""
 
-#: index.html:46
+#: index.html:48
 msgid "Add a party"
 msgstr ""
 
-#: index.html:47 index.html:226 src/app/controller/PieStudio.ts:1275
+#: index.html:49 index.html:228 src/app/controller/PieStudio.ts:1312
 msgid "Rename everywhere"
 msgstr ""
 
-#: index.html:48
+#: index.html:50
 msgid "Refactor in the selection..."
 msgstr ""
 
-#: index.html:48
+#: index.html:50
 msgid "Shift+F2"
 msgstr ""
 
-#: index.html:49
+#: index.html:51
 msgid "Write new and let as in CryptoVerif"
 msgstr ""
 
-#: index.html:49
+#: index.html:51
 msgid "k <-R key; and x <- M;"
 msgstr ""
 
-#: index.html:50
+#: index.html:52
 msgid "Write new and let as in ProVerif"
 msgstr ""
 
-#: index.html:50
+#: index.html:52
 msgid "new k: key; and let x = M in"
 msgstr ""
 
-#: index.html:51 index.html:225
+#: index.html:53 index.html:227
 msgid "Delete the selection"
 msgstr ""
 
-#: index.html:51 index.html:225 src/app/controller/PieStudio.ts:1120
-#: src/app/controller/PieStudio.ts:1279
+#: index.html:53 index.html:227 src/app/controller/PieStudio.ts:1157
+#: src/app/controller/PieStudio.ts:1316
 msgid "Del"
 msgstr ""
 
-#: index.html:53
+#: index.html:55
 msgid "Active or passive attacker"
 msgstr ""
 
-#: index.html:57 index.html:97
+#: index.html:59 index.html:99
 msgid "View"
 msgstr ""
 
-#: index.html:59
+#: index.html:61
 msgid "Design mode (formulas)"
 msgstr ""
 
-#: index.html:60
+#: index.html:62
 msgid "Expert mode (ProVerif)"
 msgstr ""
 
-#: index.html:62 index.html:98 index.html:136
+#: index.html:64 index.html:100 index.html:138
 msgid "Diagram"
 msgstr ""
 
-#: index.html:63 index.html:99
+#: index.html:65 index.html:101
 msgid "Diagram and code"
 msgstr ""
 
-#: index.html:64 index.html:100 index.html:153
+#: index.html:66 index.html:102 index.html:155
 #: src/app/view/SettingsDialog.ts:234
 msgid "Code"
 msgstr ""
 
-#: index.html:66 index.html:141
+#: index.html:68 index.html:143
 msgid "Zoom in"
 msgstr ""
 
-#: index.html:67 index.html:140
+#: index.html:69 index.html:142
 msgid "Zoom out"
 msgstr ""
 
-#: index.html:68
+#: index.html:70
 msgid "Actual size"
 msgstr ""
 
-#: index.html:70
+#: index.html:72
 msgid "Light or dark theme"
 msgstr ""
 
-#: index.html:71
+#: index.html:73
 msgid "Notation..."
 msgstr ""
 
-#: index.html:72
+#: index.html:74
 msgid "Theme..."
 msgstr ""
 
-#: index.html:73
+#: index.html:75
 msgid "Language..."
 msgstr ""
 
-#: index.html:77
+#: index.html:79
 msgid "Help"
 msgstr ""
 
-#: index.html:79
+#: index.html:81
 msgid "User guide"
 msgstr ""
 
-#: index.html:80 src/app/controller/PieStudio.ts:1547
+#: index.html:82 src/app/controller/PieStudio.ts:1588
 msgid "Keyboard shortcuts"
 msgstr ""
 
-#: index.html:81
+#: index.html:83
 msgid "ProVerif manual (online)"
 msgstr ""
 
-#: index.html:88
+#: index.html:90
 msgid "Undo (Ctrl+Z)"
 msgstr ""
 
-#: index.html:89
+#: index.html:91
 msgid "Redo (Ctrl+Shift+Z)"
 msgstr ""
 
-#: index.html:93
+#: index.html:95
 msgid "Mode"
 msgstr ""
 
-#: index.html:94
+#: index.html:96
 msgid "Design mode: blocks as formulas (F9)"
 msgstr ""
 
-#: index.html:94
+#: index.html:96
 msgid "Design"
 msgstr ""
 
-#: index.html:95
+#: index.html:97
 msgid "Expert mode: blocks as ProVerif code (F9)"
 msgstr ""
 
-#: index.html:95
+#: index.html:97
 msgid "Expert"
 msgstr ""
 
-#: index.html:103
+#: index.html:105
 msgid "Verify with ProVerif 2.05 (F5)"
 msgstr ""
 
-#: index.html:103 index.html:106 src/app/controller/Verifier.ts:318
+#: index.html:105 index.html:108 src/app/controller/Verifier.ts:321
 msgid "Verify"
 msgstr ""
 
-#: index.html:104
+#: index.html:106
 msgid "Verification options"
 msgstr ""
 
-#: index.html:107
+#: index.html:109
 msgid "Stop the verification"
 msgstr ""
 
-#: index.html:108
+#: index.html:110
 msgid "Verify as I edit"
 msgstr ""
 
-#: index.html:109
+#: index.html:111
 msgid "Report of the verification (HTML)"
 msgstr ""
 
-#: index.html:111
+#: index.html:113
 msgid "Engine settings (memory, time)..."
 msgstr ""
 
-#: index.html:121
+#: index.html:123
 msgid "Declarations"
 msgstr ""
 
-#: index.html:126
+#: index.html:128
 msgid "Filter declarations"
 msgstr ""
 
-#: index.html:137
+#: index.html:139
 msgid "Add a party (a process macro)"
 msgstr ""
 
-#: index.html:139 src/app/controller/PieStudio.ts:489
+#: index.html:141 src/app/controller/PieStudio.ts:493
 msgid "active attacker"
 msgstr ""
 
-#: index.html:143
+#: index.html:145
 msgid "The code has syntax errors: the diagram and the declarations show the last version that parsed."
 msgstr ""
 
-#: index.html:164
+#: index.html:166
 msgid "Problems"
 msgstr ""
 
-#: index.html:165
+#: index.html:167
 msgid "Results"
 msgstr ""
 
-#: index.html:166
+#: index.html:168
 msgid "Attack trace"
 msgstr ""
 
-#: index.html:167
+#: index.html:169
 msgid "ProVerif output"
 msgstr ""
 
-#: index.html:168
+#: index.html:170
 msgid "History"
 msgstr ""
 
-#: index.html:170
+#: index.html:172
 msgid "Hide or show the panel"
 msgstr ""
 
-#: index.html:189 studio-core/src/view/Dialogs.ts:95
-#: studio-core/src/view/Toast.ts:33 src/app/controller/Toolbox.ts:337
-#: src/app/controller/PieStudio.ts:1525
+#: index.html:191 studio-core/src/view/Dialogs.ts:95
+#: studio-core/src/view/Toast.ts:34 src/app/controller/Toolbox.ts:337
+#: src/app/controller/PieStudio.ts:1566
 msgid "Close"
 msgstr ""
 
-#: index.html:209
+#: index.html:211
 msgid "The model never leaves your computer."
 msgstr ""
 
-#: index.html:212
+#: index.html:214
 msgid "<b>PieStudio</b> is a visual editor for ProVerif models. Each block of the diagram is one construct of ProVerif's typed pi calculus; the diagram and the code are two views of the same model, and ProVerif 2.05 verifies it in your browser."
 msgstr ""
 
-#: index.html:213
+#: index.html:215
 msgid "Free software: you can redistribute it and modify it under the terms of the GNU General Public License, version 2 or (at your option) any later version (COPYING). Roberto Metere."
 msgstr ""
 
-#: index.html:214
+#: index.html:216
 msgid "The verifier is ProVerif 2.05 by Bruno Blanchet, Vincent Cheval and Marc Sylvestre (INRIA, CNRS), as ProVerif for WebAssembly: compiled with the OCaml 4.14 runtime to WebAssembly by Roberto Metere, and distributed under the GNU GPL v2 or later (engine/NOTICE, engine/COPYING; the OCaml runtime is under the LGPL 2.1 with the OCaml linking exception, engine/LICENSE-OCaml.txt, and the parts of Emscripten under the MIT licence, engine/LICENSE-Emscripten.txt). Studio Core, the parts that PieStudio shares with CryStudio, is by Roberto Metere under the MIT licence (studio-core/LICENSE). Bootstrap, jQuery, jQuery UI and KaTeX are under the MIT licence; Font Awesome Free under the SIL OFL (fonts) and MIT (code)."
 msgstr ""
 
-#: index.html:220
+#: index.html:222
 msgid "Verify with ProVerif"
 msgstr ""
 
-#: index.html:221
+#: index.html:223
 msgid "Design or Expert mode"
 msgstr ""
 
-#: index.html:222 index.html:223 index.html:228
+#: index.html:224 index.html:225 index.html:230
 msgid "Ctrl"
 msgstr ""
 
-#: index.html:222 index.html:227
+#: index.html:224 index.html:229
 msgid "Shift"
 msgstr ""
 
-#: index.html:222
+#: index.html:224
 msgid "Undo, redo (no limit)"
 msgstr ""
 
-#: index.html:223
+#: index.html:225
 msgid "Open, save, export"
 msgstr ""
 
-#: index.html:224 src/app/controller/PieStudio.ts:1102
-#: src/app/controller/PieStudio.ts:1274
+#: index.html:226 src/app/controller/PieStudio.ts:1139
+#: src/app/controller/PieStudio.ts:1311
 msgid "Enter"
 msgstr ""
 
-#: index.html:224
+#: index.html:226
 msgid "double click"
 msgstr ""
 
-#: index.html:224
+#: index.html:226
 msgid "Edit the selected block or declaration"
 msgstr ""
 
-#: index.html:227
+#: index.html:229
 msgid "Refactor in the selection"
 msgstr ""
 
-#: index.html:228
+#: index.html:230
 msgid "click"
 msgstr ""
 
-#: index.html:228
+#: index.html:230
 msgid "Go to the declaration (in the code)"
 msgstr ""
 
-#: index.html:229
+#: index.html:231
 msgid "Right click"
 msgstr ""
 
-#: index.html:229
+#: index.html:231
 msgid "The menu of a block or a declaration"
 msgstr ""
 
@@ -415,15 +427,70 @@ msgstr ""
 msgid "the translation has tags or links that the message does not have"
 msgstr ""
 
-#: studio-core/src/notation/Conventions.ts:65 src/app/language/PvLanguage.ts:64
+#: studio-core/src/text/StudioLog.ts:57
+msgid "{app} {version}, in {language}"
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:98
+msgid "Step {step} of {count}"
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:186
+msgid "Log of {app}, saved on {date} ({zone}): {count} entry."
+msgid_plural "Log of {app}, saved on {date} ({zone}): {count} entries."
+msgstr[0] ""
+msgstr[1] ""
+
+#: studio-core/src/text/StudioLog.ts:187
+msgid "The log was kept in the browser only, until it was saved into this file."
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:216
+msgid "Saved into {file}"
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:219
+msgid "The log is saved in {file}; this browser keeps its copy until you clear it (History)."
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:230 studio-core/src/text/StudioLog.ts:251
+msgid "Clear the log"
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:230
+msgid "The log has {count} entry: it is deleted from this browser, and only a saved copy keeps it."
+msgid_plural "The log has {count} entries: they are deleted from this browser, and only a saved copy keeps them."
+msgstr[0] ""
+msgstr[1] ""
+
+#: studio-core/src/text/StudioLog.ts:247
+msgid "The log of your work stays in this browser: it leaves it only when you save it."
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:249
+msgid "Save the log into a file"
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:250
+msgid "Save log"
+msgstr ""
+
+#: studio-core/src/text/StudioLog.ts:261
+msgid "{count} entry"
+msgid_plural "{count} entries"
+msgstr[0] ""
+msgstr[1] ""
+
+#: studio-core/src/notation/Conventions.ts:65 src/app/language/PvLanguage.ts:74
+#: src/app/language/PvLanguage.ts:79
 msgid "variables"
 msgstr ""
 
-#: studio-core/src/notation/Conventions.ts:65
+#: studio-core/src/notation/Conventions.ts:65 src/app/language/PvLanguage.ts:79
 msgid "formula"
 msgstr ""
 
-#: studio-core/src/notation/Conventions.ts:75 src/app/language/PvLanguage.ts:71
+#: studio-core/src/notation/Conventions.ts:75 src/app/language/PvLanguage.ts:84
 msgid "Terms"
 msgstr ""
 
@@ -431,7 +498,7 @@ msgstr ""
 msgid "Identifiers"
 msgstr ""
 
-#: studio-core/src/notation/Conventions.ts:77 src/app/language/PvLanguage.ts:73
+#: studio-core/src/notation/Conventions.ts:77 src/app/language/PvLanguage.ts:87
 #: src/app/view/SettingsDialog.ts:194
 msgid "Colours"
 msgstr ""
@@ -521,19 +588,19 @@ msgstr[1] ""
 msgid "{language} code of the model"
 msgstr ""
 
-#: studio-core/src/view/CodeView.ts:730
+#: studio-core/src/view/CodeView.ts:731
 msgid "F2 renames, F12 goes to the declaration"
 msgstr ""
 
 #: studio-core/src/view/Dialogs.ts:207 studio-core/src/view/Dialogs.ts:260
 #: studio-core/src/view/FileEditor.ts:80 studio-core/src/view/RefactorBar.ts:70
-#: src/app/view/DeclarationDialog.ts:122 src/app/view/ActionDialog.ts:181
+#: src/app/view/DeclarationDialog.ts:122 src/app/view/ActionDialog.ts:201
 #: src/app/view/SettingsDialog.ts:104
 msgid "Cancel"
 msgstr ""
 
 #: studio-core/src/view/Dialogs.ts:208 studio-core/src/view/Dialogs.ts:261
-#: src/app/controller/PieStudio.ts:497 src/app/controller/PieStudio.ts:499
+#: src/app/controller/PieStudio.ts:501 src/app/controller/PieStudio.ts:503
 msgid "OK"
 msgstr ""
 
@@ -552,47 +619,47 @@ msgid "Save the file"
 msgstr ""
 
 #: studio-core/src/view/FileEditor.ts:81 studio-core/src/view/RefactorBar.ts:69
-#: src/app/view/DeclarationDialog.ts:123 src/app/view/ActionDialog.ts:182
+#: src/app/view/DeclarationDialog.ts:123 src/app/view/ActionDialog.ts:202
 msgid "Apply"
 msgstr ""
 
-#: studio-core/src/view/FileEditor.ts:88 src/app/controller/PieStudio.ts:921
+#: studio-core/src/view/FileEditor.ts:88 src/app/controller/PieStudio.ts:948
 msgid "Edit the code"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:20
+#: studio-core/src/view/ThemeSettings.ts:21
 msgid "Studio (default)"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:22
+#: studio-core/src/view/ThemeSettings.ts:23
 msgid "Midnight"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:27
+#: studio-core/src/view/ThemeSettings.ts:28
 msgid "Paper (for printing and slides)"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:32
+#: studio-core/src/view/ThemeSettings.ts:33
 msgid "High contrast"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:37
+#: studio-core/src/view/ThemeSettings.ts:38
 msgid "Solarized light"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:50
+#: studio-core/src/view/ThemeSettings.ts:51
 msgid "Accent"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:51
+#: studio-core/src/view/ThemeSettings.ts:52
 msgid "Background"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:52
+#: studio-core/src/view/ThemeSettings.ts:53
 msgid "Parties"
 msgstr ""
 
-#: studio-core/src/view/ThemeSettings.ts:58
+#: studio-core/src/view/ThemeSettings.ts:59
 msgid "Calls"
 msgstr ""
 
@@ -628,7 +695,7 @@ msgstr ""
 msgid "Type the new name: nothing changes until you apply it. Click an occurrence in the code to leave it out."
 msgstr ""
 
-#: studio-core/src/view/RefactorBar.ts:114 src/app/view/BottomPanel.ts:110
+#: studio-core/src/view/RefactorBar.ts:114 src/app/view/BottomPanel.ts:114
 msgid "line {number}"
 msgstr ""
 
@@ -638,85 +705,85 @@ msgid_plural "and {count} more lines"
 msgstr[0] ""
 msgstr[1] ""
 
-#: studio-core/src/view/DiagramView.ts:233
+#: studio-core/src/view/DiagramView.ts:240
 msgid "Double click to edit the party"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:242
+#: studio-core/src/view/DiagramView.ts:249
 msgid "No process runs this party"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:242
+#: studio-core/src/view/DiagramView.ts:249
 msgid "unused"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:247
+#: studio-core/src/view/DiagramView.ts:254
 msgid "Symmetric role: shown with its mirrored copy. Click to show it once."
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:247
+#: studio-core/src/view/DiagramView.ts:254
 msgid "Symmetric role? Show it with a mirrored copy"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:252
+#: studio-core/src/view/DiagramView.ts:259
 msgid "Show this party as code"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:252
+#: studio-core/src/view/DiagramView.ts:259
 msgid "Show this party as formulas"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:285
+#: studio-core/src/view/DiagramView.ts:292
 msgid "Add an action here"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:308
+#: studio-core/src/view/DiagramView.ts:315
 msgid "End of the process"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:327
+#: studio-core/src/view/DiagramView.ts:334
 msgid "Show the other way"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:370
+#: studio-core/src/view/DiagramView.ts:377
 msgid "runs process {number}"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:370
+#: studio-core/src/view/DiagramView.ts:377
 msgid "runs {name}"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:385
+#: studio-core/src/view/DiagramView.ts:392
 msgid "any number of copies"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:387
+#: studio-core/src/view/DiagramView.ts:394
 msgid "{count} process in parallel"
 msgid_plural "{count} processes in parallel"
 msgstr[0] ""
 msgstr[1] ""
 
-#: studio-core/src/view/DiagramView.ts:740
+#: studio-core/src/view/DiagramView.ts:773
 msgid "Message {name} on {channel} (private channel)"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:740
+#: studio-core/src/view/DiagramView.ts:773
 msgid "Message {name} on {channel}"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:743
+#: studio-core/src/view/DiagramView.ts:776
 msgid "Message {name}"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:746
+#: studio-core/src/view/DiagramView.ts:779
 msgid "Message on {channel} (private channel)"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:746
+#: studio-core/src/view/DiagramView.ts:779
 msgid "Message on {channel}"
 msgstr ""
 
-#: studio-core/src/view/DiagramView.ts:748 src/app/view/ActionDialog.ts:30
+#: studio-core/src/view/DiagramView.ts:781 src/app/view/ActionDialog.ts:32
 msgid "Message"
 msgstr ""
 
@@ -1344,140 +1411,162 @@ msgstr ""
 msgid "A branch: what runs after a test, a match, or in a parallel composition."
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:64 src/app/language/PvLanguage.ts:105
+#: src/app/language/PvLanguage.ts:74 src/app/language/PvLanguage.ts:119
 #: src/app/model/ProcessEditor.ts:126
 msgid "name"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:64 src/app/language/PvLanguage.ts:104
+#: src/app/language/PvLanguage.ts:74 src/app/language/PvLanguage.ts:118
 #: src/app/model/ProcessEditor.ts:126 src/app/model/ProcessEditor.ts:172
 msgid "type"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:64 src/app/language/PvLanguage.ts:65
+#: src/app/language/PvLanguage.ts:74 src/app/language/PvLanguage.ts:75
 #: src/app/model/ProcessEditor.ts:130 src/app/model/ProcessEditor.ts:162
 msgid "pattern"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:64 src/app/model/ProcessEditor.ts:163
+#: src/app/language/PvLanguage.ts:74 src/app/model/ProcessEditor.ts:163
 msgid "value"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:64 src/app/language/PvLanguage.ts:66
+#: src/app/language/PvLanguage.ts:74 src/app/language/PvLanguage.ts:76
 #: src/app/model/ProcessEditor.ts:177 src/app/model/ProcessEditor.ts:181
 #: src/app/model/ProcessEditor.ts:184
 msgid "condition"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:65 src/app/model/ProcessEditor.ts:130
+#: src/app/language/PvLanguage.ts:75 src/app/model/ProcessEditor.ts:130
 #: src/app/model/ProcessEditor.ts:133
 msgid "channel"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:65 src/app/model/ProcessEditor.ts:133
+#: src/app/language/PvLanguage.ts:75 src/app/model/ProcessEditor.ts:133
 msgid "message"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:65 src/app/language/PvLanguage.ts:107
-#: src/app/model/ProcessEditor.ts:137
+#: src/app/language/PvLanguage.ts:75 src/app/language/PvLanguage.ts:78
+#: src/app/language/PvLanguage.ts:121 src/app/model/ProcessEditor.ts:137
 msgid "event"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:65 src/app/language/PvLanguage.ts:66
+#: src/app/language/PvLanguage.ts:75 src/app/language/PvLanguage.ts:76
 msgid "row"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:66 src/app/language/PvLanguage.ts:67
+#: src/app/language/PvLanguage.ts:76 src/app/language/PvLanguage.ts:77
+#: src/app/language/PvLanguage.ts:78
 msgid "number"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:67
+#: src/app/language/PvLanguage.ts:77
 msgid "call"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:67
+#: src/app/language/PvLanguage.ts:77 src/app/language/PvLanguage.ts:80
 msgid "left"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:67
+#: src/app/language/PvLanguage.ts:77 src/app/language/PvLanguage.ts:80
 msgid "right"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:70
+#: src/app/language/PvLanguage.ts:78 src/app/language/PvLanguage.ts:79
+msgid "property"
+msgstr ""
+
+#: src/app/language/PvLanguage.ts:78 src/app/language/PvLanguage.ts:79
+msgid "step"
+msgstr ""
+
+#: src/app/language/PvLanguage.ts:80
+msgid "rule"
+msgstr ""
+
+#: src/app/language/PvLanguage.ts:80
+msgid "term"
+msgstr ""
+
+#: src/app/language/PvLanguage.ts:80 src/app/language/PvLanguage.ts:126
+#: src/app/language/PvLanguage.ts:127 src/app/model/ProcessEditor.ts:172
+msgid "variable"
+msgstr ""
+
+#: src/app/language/PvLanguage.ts:83
 msgid "Actions"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:72
+#: src/app/language/PvLanguage.ts:85
 msgid "Builtin types"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:85
+#: src/app/language/PvLanguage.ts:86 src/app/model/DeclSpecs.ts:435
+#: src/app/model/ReportWriter.ts:45 src/app/view/DeclarationsPanel.ts:26
+msgid "Security goals"
+msgstr ""
+
+#: src/app/language/PvLanguage.ts:99
 msgid "A fresh name: new k: key, or k <-R key as in CryptoVerif"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:86
+#: src/app/language/PvLanguage.ts:100
 msgid "Send a message: out(c, M)"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:87
+#: src/app/language/PvLanguage.ts:101
 msgid "Receive a message: in(c, x: T)"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:88
+#: src/app/language/PvLanguage.ts:102
 msgid "Compute or match: let x = M in, or x <- M; as in CryptoVerif"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:89
+#: src/app/language/PvLanguage.ts:103
 msgid "A test: if M then ... else ..."
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:90
+#: src/app/language/PvLanguage.ts:104
 msgid "An event, for correspondence queries"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:91
+#: src/app/language/PvLanguage.ts:105
 msgid "Insert a row into a table"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:92
+#: src/app/language/PvLanguage.ts:106
 msgid "Look up a row of a table"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:93
+#: src/app/language/PvLanguage.ts:107
 msgid "Run a process macro: P(args)"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:94
+#: src/app/language/PvLanguage.ts:108
 msgid "Start a new phase"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:106
+#: src/app/language/PvLanguage.ts:120
 msgid "function"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:108 src/app/model/ProcessEditor.ts:141
+#: src/app/language/PvLanguage.ts:122 src/app/model/ProcessEditor.ts:141
 #: src/app/model/ProcessEditor.ts:184
 msgid "table"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:109
+#: src/app/language/PvLanguage.ts:123
 msgid "predicate"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:110 src/app/model/ProcessEditor.ts:188
+#: src/app/language/PvLanguage.ts:124 src/app/model/ProcessEditor.ts:188
 msgid "process"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:111
+#: src/app/language/PvLanguage.ts:125
 msgid "function (letfun)"
 msgstr ""
 
-#: src/app/language/PvLanguage.ts:112 src/app/language/PvLanguage.ts:113
-#: src/app/model/ProcessEditor.ts:172
-msgid "variable"
-msgstr ""
-
-#: src/app/language/PvLanguage.ts:114
+#: src/app/language/PvLanguage.ts:128
 msgid "keyword"
 msgstr ""
 
@@ -1493,39 +1582,39 @@ msgstr ""
 msgid "{name} is a ProVerif keyword"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:306
+#: src/app/model/ModelEditor.ts:318
 msgid "Unknown symbol"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:309
+#: src/app/model/ModelEditor.ts:321
 msgid "{name} is built in and cannot be renamed"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:317
+#: src/app/model/ModelEditor.ts:329
 msgid "{name} is already declared ({kind})"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:550
+#: src/app/model/ModelEditor.ts:562
 msgid "not a process declaration"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:556 src/app/model/ModelEditor.ts:690
+#: src/app/model/ModelEditor.ts:568 src/app/model/ModelEditor.ts:702
 msgid "parameters"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:563
+#: src/app/model/ModelEditor.ts:575
 msgid "cannot locate the header of this process"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:571
+#: src/app/model/ModelEditor.ts:583
 msgid "cannot rename this process"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:633
+#: src/app/model/ModelEditor.ts:645
 msgid "this declaration has no options"
 msgstr ""
 
-#: src/app/model/ModelEditor.ts:685
+#: src/app/model/ModelEditor.ts:697
 msgid "{name} is already declared"
 msgstr ""
 
@@ -1603,11 +1692,11 @@ msgstr ""
 msgid "only conditionals have an else branch"
 msgstr ""
 
-#: src/app/model/ExportPlanner.ts:135
+#: src/app/model/ExportPlanner.ts:135 src/app/view/DeclarationsPanel.ts:333
 msgid "Observational equivalence of the biprocess (choice)"
 msgstr ""
 
-#: src/app/model/ExportPlanner.ts:138
+#: src/app/model/ExportPlanner.ts:138 src/app/view/DeclarationsPanel.ts:336
 msgid "Observational equivalence of the two processes"
 msgstr ""
 
@@ -1668,7 +1757,7 @@ msgid "model"
 msgstr ""
 
 #: src/app/model/DeclSpecs.ts:183 src/app/model/DeclSpecs.ts:199
-#: src/app/model/DeclSpecs.ts:220 src/app/view/ActionDialog.ts:20
+#: src/app/model/DeclSpecs.ts:223 src/app/view/ActionDialog.ts:22
 msgid "Type"
 msgstr ""
 
@@ -1676,11 +1765,11 @@ msgstr ""
 msgid "A type of messages. channel, bitstring, bool and nat are built in."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:186 src/app/model/DeclSpecs.ts:233
-#: src/app/model/DeclSpecs.ts:249 src/app/model/DeclSpecs.ts:298
-#: src/app/model/DeclSpecs.ts:310 src/app/model/DeclSpecs.ts:322
-#: src/app/model/DeclSpecs.ts:335 src/app/model/DeclSpecs.ts:347
-#: src/app/view/ActionDialog.ts:19
+#: src/app/model/DeclSpecs.ts:186 src/app/model/DeclSpecs.ts:236
+#: src/app/model/DeclSpecs.ts:252 src/app/model/DeclSpecs.ts:301
+#: src/app/model/DeclSpecs.ts:313 src/app/model/DeclSpecs.ts:325
+#: src/app/model/DeclSpecs.ts:338 src/app/model/DeclSpecs.ts:350
+#: src/app/view/ActionDialog.ts:21
 msgid "Name"
 msgstr ""
 
@@ -1689,9 +1778,9 @@ msgid "Options (for CryptoVerif)"
 msgstr ""
 
 #: src/app/model/DeclSpecs.ts:188 src/app/model/DeclSpecs.ts:201
-#: src/app/model/DeclSpecs.ts:223 src/app/model/DeclSpecs.ts:239
-#: src/app/model/DeclSpecs.ts:254 src/app/model/DeclSpecs.ts:300
-#: src/app/model/DeclSpecs.ts:312
+#: src/app/model/DeclSpecs.ts:226 src/app/model/DeclSpecs.ts:242
+#: src/app/model/DeclSpecs.ts:257 src/app/model/DeclSpecs.ts:303
+#: src/app/model/DeclSpecs.ts:315
 msgid "Notation (LaTeX)"
 msgstr ""
 
@@ -1707,361 +1796,356 @@ msgstr ""
 msgid "Names"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:200
+#: src/app/model/DeclSpecs.ts:200 src/app/model/DeclSpecs.ts:212
 msgid "unknown to the attacker (a private channel is drawn dotted)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:208 src/app/view/ActionDialog.ts:24
-#: src/app/view/ActionDialog.ts:29
+#: src/app/model/DeclSpecs.ts:208 src/app/view/ActionDialog.ts:26
+#: src/app/view/ActionDialog.ts:31
 msgid "Channel"
 msgstr ""
 
 #: src/app/model/DeclSpecs.ts:209
-msgid "Public channels (the same as free c: channel)."
+msgid "Public channels (the same as free c: channel), or private ones (free c: channel [private])."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:210
+#: src/app/model/DeclSpecs.ts:211
 msgid "Channels"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:216
+#: src/app/model/DeclSpecs.ts:219
 msgid "Constant"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:217
+#: src/app/model/DeclSpecs.ts:220
 msgid "Public constants of a type."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:219
+#: src/app/model/DeclSpecs.ts:222
 msgid "Constants"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:221
+#: src/app/model/DeclSpecs.ts:224
 msgid "unknown to the attacker"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:222
+#: src/app/model/DeclSpecs.ts:225
 msgid "Other options"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:230
+#: src/app/model/DeclSpecs.ts:233
 msgid "Constructor"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:231
+#: src/app/model/DeclSpecs.ts:234
 msgid "A function symbol that builds messages (encryption, signature, hash, pairing). The attacker can apply it unless it is private."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:234 src/app/model/DeclSpecs.ts:250
-#: src/app/model/DeclSpecs.ts:299 src/app/model/DeclSpecs.ts:323
+#: src/app/model/DeclSpecs.ts:237 src/app/model/DeclSpecs.ts:253
+#: src/app/model/DeclSpecs.ts:302 src/app/model/DeclSpecs.ts:326
 msgid "Argument types"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:235 src/app/model/DeclSpecs.ts:251
+#: src/app/model/DeclSpecs.ts:238 src/app/model/DeclSpecs.ts:254
 msgid "Result type"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:236 src/app/model/DeclSpecs.ts:253
-#: src/app/model/DeclSpecs.ts:265
+#: src/app/model/DeclSpecs.ts:239 src/app/model/DeclSpecs.ts:256
+#: src/app/model/DeclSpecs.ts:268
 msgid "the attacker cannot apply it"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:237
+#: src/app/model/DeclSpecs.ts:240
 msgid "the attacker can also take it apart, like a tuple"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:238
+#: src/app/model/DeclSpecs.ts:241
 msgid "the identity, changing the type"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:246
+#: src/app/model/DeclSpecs.ts:249
 msgid "Destructor (fun ... reduc)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:247
+#: src/app/model/DeclSpecs.ts:250
 msgid "A function defined by rewrite rules tried in order (otherwise). It fails when no rule applies."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:252
+#: src/app/model/DeclSpecs.ts:255
 msgid "Rewrite rules (tried in order)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:261
+#: src/app/model/DeclSpecs.ts:264
 msgid "Destructor (reduc)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:262
+#: src/app/model/DeclSpecs.ts:265
 msgid "Rewrite rules defining a destructor of constructors declared with fun, e.g. sdec(senc(x, k), k) = x."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:264
+#: src/app/model/DeclSpecs.ts:267
 msgid "Rewrite rules"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:266
+#: src/app/model/DeclSpecs.ts:269
 msgid "Notation of the destructor (LaTeX)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:273
+#: src/app/model/DeclSpecs.ts:276
 msgid "Equation"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:274
+#: src/app/model/DeclSpecs.ts:277
 msgid "Equational theory, e.g. Diffie-Hellman exp(exp(g, x), y) = exp(exp(g, y), x). A notation here is the one of the function on the left."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:276
+#: src/app/model/DeclSpecs.ts:279
 msgid "Equations"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:277
+#: src/app/model/DeclSpecs.ts:280
 msgid "the equations form a convergent rewrite system"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:278
+#: src/app/model/DeclSpecs.ts:281
 msgid "the equations are linear"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:279
+#: src/app/model/DeclSpecs.ts:282
 msgid "Notation of the function on the left (LaTeX)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:295 src/app/view/ActionDialog.ts:49
+#: src/app/model/DeclSpecs.ts:298 src/app/view/ActionDialog.ts:51
 msgid "Event"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:296
+#: src/app/model/DeclSpecs.ts:299
 msgid "Events mark steps of the protocol; correspondence queries relate them (authentication). Drawn in green boxes."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:307 src/app/view/ActionDialog.ts:53
-#: src/app/view/ActionDialog.ts:57
+#: src/app/model/DeclSpecs.ts:310 src/app/view/ActionDialog.ts:55
+#: src/app/view/ActionDialog.ts:59
 msgid "Table"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:308
+#: src/app/model/DeclSpecs.ts:311
 msgid "Tables store rows private to the honest processes (insert and get), e.g. a key directory. Drawn in purple boxes."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:311
+#: src/app/model/DeclSpecs.ts:314
 msgid "Column types"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:319
+#: src/app/model/DeclSpecs.ts:322
 msgid "Predicate"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:320
+#: src/app/model/DeclSpecs.ts:323
 msgid "Predicates defined by clauses, usable in let ... suchthat and in queries."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:324
+#: src/app/model/DeclSpecs.ts:327
 msgid "the predicate is not defined by clauses"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:325
+#: src/app/model/DeclSpecs.ts:328
 msgid "optimise the membership predicate (arity 2)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:332
+#: src/app/model/DeclSpecs.ts:335
 msgid "Term macro (letfun)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:333
+#: src/app/model/DeclSpecs.ts:336
 msgid "A macro for terms, expanded where it is used."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:336 src/app/model/DeclSpecs.ts:348
+#: src/app/model/DeclSpecs.ts:339 src/app/model/DeclSpecs.ts:351
 msgid "Parameters"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:337
+#: src/app/model/DeclSpecs.ts:340
 msgid "Definition"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:344
+#: src/app/model/DeclSpecs.ts:347
 msgid "Process (party)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:345
+#: src/app/model/DeclSpecs.ts:348
 msgid "A process macro: one party of the protocol. Its actions are edited in the diagram."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:355
+#: src/app/model/DeclSpecs.ts:358
 msgid "Query"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:356
+#: src/app/model/DeclSpecs.ts:359
 msgid "Security properties to verify: secrecy attacker(s), correspondences event(e1(x)) ==> event(e2(x)), injective ones with inj-event."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:358 src/app/model/DeclSpecs.ts:371
-#: src/app/view/ActionDialog.ts:39
+#: src/app/model/DeclSpecs.ts:361 src/app/model/DeclSpecs.ts:374
+#: src/app/view/ActionDialog.ts:41
 msgid "Variables"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:358
+#: src/app/model/DeclSpecs.ts:361
 msgid "Types of the variables of the queries (Infer finds them from the events)."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:359
+#: src/app/model/DeclSpecs.ts:362
 msgid "Queries"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:360 src/app/model/DeclSpecs.ts:373
+#: src/app/model/DeclSpecs.ts:363 src/app/model/DeclSpecs.ts:376
 msgid "Options"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:367
+#: src/app/model/DeclSpecs.ts:370
 msgid "Lemma, axiom or restriction"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:368
+#: src/app/model/DeclSpecs.ts:371
 msgid "lemma: proved, then used to help other proofs; axiom: assumed; restriction: excludes traces."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:370
+#: src/app/model/DeclSpecs.ts:373
 msgid "Kind"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:372
+#: src/app/model/DeclSpecs.ts:375
 msgid "Statements"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:380
+#: src/app/model/DeclSpecs.ts:383
 msgid "Strong secrecy (noninterf)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:381
+#: src/app/model/DeclSpecs.ts:384
 msgid "The attacker cannot distinguish runs with different values of these names (optionally among a set of terms)."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:383
+#: src/app/model/DeclSpecs.ts:386
 msgid "Variables (for the among terms)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:384
+#: src/app/model/DeclSpecs.ts:387
 msgid "Secrets"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:391
+#: src/app/model/DeclSpecs.ts:394
 msgid "Weak secret"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:392
+#: src/app/model/DeclSpecs.ts:395
 msgid "Resistance to off-line guessing attacks on a low-entropy secret (a password)."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:393
+#: src/app/model/DeclSpecs.ts:396
 msgid "Secret"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:399 src/app/model/DeclSpecs.ts:401
+#: src/app/model/DeclSpecs.ts:402 src/app/model/DeclSpecs.ts:404
 msgid "Setting"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:400
+#: src/app/model/DeclSpecs.ts:403
 msgid "ProVerif settings, e.g. set attacker = passive. A setting at its default value is not written."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:401 src/app/view/ActionDialog.ts:34
+#: src/app/model/DeclSpecs.ts:404 src/app/view/ActionDialog.ts:36
 msgid "Value"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:414
+#: src/app/model/DeclSpecs.ts:417
 msgid "Secrecy assumption (not)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:414
+#: src/app/model/DeclSpecs.ts:417
 msgid "Facts assumed unreachable, e.g. not attacker(new k). ProVerif checks them."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:415
+#: src/app/model/DeclSpecs.ts:418
 msgid "Unification hint (nounif)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:415
+#: src/app/model/DeclSpecs.ts:418
 msgid "nounif / select / noselect guide the resolution strategy, e.g. nounif x: key; attacker(f(*x))."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:416
+#: src/app/model/DeclSpecs.ts:419
 msgid "Facts always true for a predicate."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:417
+#: src/app/model/DeclSpecs.ts:420
 msgid "Clauses"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:417
+#: src/app/model/DeclSpecs.ts:420
 msgid "Horn clauses defining predicates."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:418
+#: src/app/model/DeclSpecs.ts:421
 msgid "Macro (def)"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:418
+#: src/app/model/DeclSpecs.ts:421
 msgid "A parameterised block of declarations, instantiated with expand."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:419
+#: src/app/model/DeclSpecs.ts:422
 msgid "Macro expansion"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:419
+#: src/app/model/DeclSpecs.ts:422
 msgid "Instantiates a def macro."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:420
+#: src/app/model/DeclSpecs.ts:423
 msgid "CryptoVerif declaration"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:420
+#: src/app/model/DeclSpecs.ts:423
 msgid "param, proba, letproba, proof, implementation: ProVerif ignores them (they are kept for CryptoVerif)."
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:429
+#: src/app/model/DeclSpecs.ts:432
 msgid "Types and names"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:430
+#: src/app/model/DeclSpecs.ts:433
 msgid "Cryptographic primitives"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:431
+#: src/app/model/DeclSpecs.ts:434
 msgid "Protocol"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:432 src/app/model/ReportWriter.ts:45
-#: src/app/view/DeclarationsPanel.ts:26
-msgid "Security goals"
-msgstr ""
-
-#: src/app/model/DeclSpecs.ts:433
+#: src/app/model/DeclSpecs.ts:436
 msgid "Advanced"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:509
+#: src/app/model/DeclSpecs.ts:512
 msgid "empty declaration"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:651 src/app/model/DeclSpecs.ts:653
+#: src/app/model/DeclSpecs.ts:654 src/app/model/DeclSpecs.ts:656
 msgid "Secrecy of {name}"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:665
+#: src/app/model/DeclSpecs.ts:668
 msgid "Authentication: {end} implies {begin}"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:666
+#: src/app/model/DeclSpecs.ts:669
 msgid "Injective: {end} implies {begin}"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:669
+#: src/app/model/DeclSpecs.ts:672
 msgid "Reachability of {name}"
 msgstr ""
 
-#: src/app/model/DeclSpecs.ts:673
+#: src/app/model/DeclSpecs.ts:676
 msgid "Real-or-random secrecy of {name}"
 msgstr ""
 
@@ -2205,7 +2289,7 @@ msgstr ""
 msgid "Time: {seconds} s, memory: {size} MB."
 msgstr ""
 
-#: src/app/model/ReportWriter.ts:46 src/app/view/BottomPanel.ts:170
+#: src/app/model/ReportWriter.ts:46 src/app/view/BottomPanel.ts:174
 msgid "Result"
 msgstr ""
 
@@ -2237,19 +2321,19 @@ msgstr ""
 msgid "cannot be proved"
 msgstr ""
 
-#: src/app/engine/TraceMapper.ts:348
+#: src/app/engine/TraceMapper.ts:351
 msgid "new {name}: {type} creating {value}"
 msgstr ""
 
-#: src/app/engine/TraceMapper.ts:354
+#: src/app/engine/TraceMapper.ts:357
 msgid "{channel}: {message} (between processes)"
 msgstr ""
 
-#: src/app/engine/TraceMapper.ts:369
+#: src/app/engine/TraceMapper.ts:372
 msgid "attacker obtains {message}"
 msgstr ""
 
-#: src/app/engine/TraceMapper.ts:372
+#: src/app/engine/TraceMapper.ts:375
 msgid "event {event} executed"
 msgstr ""
 
@@ -2281,150 +2365,158 @@ msgstr ""
 msgid "Parties (processes)"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:188 src/app/view/FormBuilder.ts:310
-#: src/app/view/DeclarationDialog.ts:123 src/app/view/ActionDialog.ts:182
+#: src/app/view/DeclarationsPanel.ts:189 src/app/view/FormBuilder.ts:310
+#: src/app/view/DeclarationDialog.ts:123 src/app/view/ActionDialog.ts:202
 msgid "Add"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:193
+#: src/app/view/DeclarationsPanel.ts:194
 msgid "Show more ({count} not shown)"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:196
+#: src/app/view/DeclarationsPanel.ts:197
 msgid "None yet"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:198
+#: src/app/view/DeclarationsPanel.ts:199
 msgid "None matches"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:221
+#: src/app/view/DeclarationsPanel.ts:222
 msgid "Libraries (-lib)"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:227
+#: src/app/view/DeclarationsPanel.ts:228
 msgid "{name}: {count} declaration"
 msgid_plural "{name}: {count} declarations"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/view/DeclarationsPanel.ts:230
+#: src/app/view/DeclarationsPanel.ts:231
 msgid "{count} decl."
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:230
+#: src/app/view/DeclarationsPanel.ts:231
 msgid "not used by this model"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:232 src/app/controller/PieStudio.ts:495
+#: src/app/view/DeclarationsPanel.ts:233 src/app/controller/PieStudio.ts:499
 msgid "{count} error"
 msgid_plural "{count} errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/view/DeclarationsPanel.ts:234
+#: src/app/view/DeclarationsPanel.ts:235
 msgid "Edit the library"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:235
+#: src/app/view/DeclarationsPanel.ts:236
 msgid "Remove the library"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:239
+#: src/app/view/DeclarationsPanel.ts:240
 msgid "The model needs {name} (@library): open it"
 msgstr ""
 
-#: src/app/view/DeclarationsPanel.ts:241
+#: src/app/view/DeclarationsPanel.ts:242
 msgid "missing"
 msgstr ""
 
-#: src/app/view/TraceView.ts:68
+#: src/app/view/TraceView.ts:82 src/app/controller/PieStudio.ts:1481
+msgid "Passive attacker"
+msgstr ""
+
+#: src/app/view/TraceView.ts:82
 msgid "Attacker"
 msgstr ""
 
-#: src/app/view/TraceView.ts:125
+#: src/app/view/TraceView.ts:184
 msgid "attacker has"
 msgstr ""
 
-#: src/app/view/TraceView.ts:128
+#: src/app/view/TraceView.ts:189
 msgid "goal: event"
 msgstr ""
 
-#: src/app/view/TraceView.ts:131
+#: src/app/view/TraceView.ts:193
 msgid "attacker test"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:103
+#: src/app/view/BottomPanel.ts:107
 msgid "No problems: ProVerif accepts this model."
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:113
+#: src/app/view/BottomPanel.ts:117
 msgid "Reported by ProVerif 2.05 itself"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:139
+#: src/app/view/BottomPanel.ts:143
 msgid "Verify the model (F5) to see the results of its security goals."
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:143
+#: src/app/view/BottomPanel.ts:147
 msgid "ProVerif is working..."
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:153
+#: src/app/view/BottomPanel.ts:157
 msgid "Memory of the engine: {used} MB, with no budget"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:154
+#: src/app/view/BottomPanel.ts:158
 msgid "Memory of the engine: {used} MB of a budget of {limit} MB"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:156
+#: src/app/view/BottomPanel.ts:160
 msgid "{used} MB, no limit"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:170
+#: src/app/view/BottomPanel.ts:174
 msgid "Security goal"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:179
+#: src/app/view/BottomPanel.ts:183
 msgid "trace"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:214
+#: src/app/view/BottomPanel.ts:220
 msgid "Verify the model, then choose a result that has an attack trace."
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:222
+#: src/app/view/BottomPanel.ts:229
 msgid "Previous step"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:223
+#: src/app/view/BottomPanel.ts:230
 msgid "Next step"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:234
+#: src/app/view/BottomPanel.ts:241
 msgid "ProVerif found an attack but could not rebuild a trace of it."
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:235
+#: src/app/view/BottomPanel.ts:242
 msgid "The goal holds: there is no attack to show."
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:235
+#: src/app/view/BottomPanel.ts:242
 msgid "ProVerif could neither prove the goal nor find an attack."
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:240
+#: src/app/view/BottomPanel.ts:247
 msgid "Derivation ({count} step)"
 msgid_plural "Derivation ({count} steps)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/view/BottomPanel.ts:255
+#: src/app/view/BottomPanel.ts:262
+msgid "The attack trace to show"
+msgstr ""
+
+#: src/app/view/BottomPanel.ts:292
 msgid "Step {number} of {count}: {text}"
 msgstr ""
 
-#: src/app/view/BottomPanel.ts:256
+#: src/app/view/BottomPanel.ts:293
 msgid "{count} step. Click a step to see the action that made it."
 msgid_plural "{count} steps. Click a step to see the action that made it."
 msgstr[0] ""
@@ -2478,209 +2570,225 @@ msgstr ""
 msgid "Edit {what}"
 msgstr ""
 
-#: src/app/view/DeclarationDialog.ts:117 src/app/controller/PieStudio.ts:1037
+#: src/app/view/DeclarationDialog.ts:117 src/app/controller/PieStudio.ts:1074
 msgid "Add {what}"
 msgstr ""
 
-#: src/app/view/DeclarationDialog.ts:249
+#: src/app/view/DeclarationDialog.ts:264
 msgid "Fill in the form: the declaration is checked as you type."
 msgstr ""
 
-#: src/app/view/DeclarationDialog.ts:259
+#: src/app/view/DeclarationDialog.ts:274
 msgid "Valid"
 msgstr ""
 
-#: src/app/view/DeclarationDialog.ts:292
+#: src/app/view/DeclarationDialog.ts:307
 msgid "the default"
 msgstr ""
 
-#: src/app/view/DeclarationDialog.ts:330
+#: src/app/view/DeclarationDialog.ts:345
 msgid "Declare events and names first"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:21 src/app/view/ActionDialog.ts:36
+#: src/app/view/ActionDialog.ts:23 src/app/view/ActionDialog.ts:38
 msgid "as in CryptoVerif"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:21
+#: src/app/view/ActionDialog.ts:23
 msgid "k <-R key; instead of new k: key; ProVerif reads both"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:25
+#: src/app/view/ActionDialog.ts:27
 msgid "Pattern (what is received)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:26
+#: src/app/view/ActionDialog.ts:28
 msgid "a more precise analysis of this input (ProVerif 2.03 and later)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:33
+#: src/app/view/ActionDialog.ts:35
 msgid "Pattern"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:35 src/app/view/ActionDialog.ts:42
-#: src/app/view/ActionDialog.ts:46 src/app/view/ActionDialog.ts:61
+#: src/app/view/ActionDialog.ts:37 src/app/view/ActionDialog.ts:44
+#: src/app/view/ActionDialog.ts:48 src/app/view/ActionDialog.ts:63
 msgid "else branch"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:35
+#: src/app/view/ActionDialog.ts:37
 msgid "what to do when the value does not match"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:36
+#: src/app/view/ActionDialog.ts:38
 msgid "x <- M; instead of let x = M in, for a variable or _ without else branch; ProVerif reads both"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:40 src/app/view/ActionDialog.ts:45
+#: src/app/view/ActionDialog.ts:42 src/app/view/ActionDialog.ts:47
 msgid "Condition"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:41
+#: src/app/view/ActionDialog.ts:43
 msgid "a more precise analysis of this choice"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:42
+#: src/app/view/ActionDialog.ts:44
 msgid "what to do when no value fits"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:46
+#: src/app/view/ActionDialog.ts:48
 msgid "what to do when the condition is false"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:50 src/app/view/ActionDialog.ts:65
+#: src/app/view/ActionDialog.ts:52 src/app/view/ActionDialog.ts:67
 msgid "Arguments"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:54
+#: src/app/view/ActionDialog.ts:56
 msgid "Row"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:58
+#: src/app/view/ActionDialog.ts:60
 msgid "Row patterns"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:59
+#: src/app/view/ActionDialog.ts:61
 msgid "Condition (optional)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:60
+#: src/app/view/ActionDialog.ts:62
 msgid "a more precise analysis of this lookup"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:61
+#: src/app/view/ActionDialog.ts:63
 msgid "what to do when no row matches"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:64
+#: src/app/view/ActionDialog.ts:66
 msgid "Process"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:68
+#: src/app/view/ActionDialog.ts:70
 msgid "Phase"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:71
+#: src/app/view/ActionDialog.ts:73
 msgid "Barrier"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:72
+#: src/app/view/ActionDialog.ts:74
 msgid "Tag (optional)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:110
+#: src/app/view/ActionDialog.ts:105
+msgid "a new public channel"
+msgstr ""
+
+#: src/app/view/ActionDialog.ts:106
+msgid "a new private channel"
+msgstr ""
+
+#: src/app/view/ActionDialog.ts:107
+msgid "neither: I declare it myself"
+msgstr ""
+
+#: src/app/view/ActionDialog.ts:124
 msgid "Add a fresh name (new)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:110
+#: src/app/view/ActionDialog.ts:124
 msgid "Edit the fresh name (new)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:111
+#: src/app/view/ActionDialog.ts:125
 msgid "Add an input (in)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:111
+#: src/app/view/ActionDialog.ts:125
 msgid "Edit the input (in)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:112
+#: src/app/view/ActionDialog.ts:126
 msgid "Add an output (out)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:112
+#: src/app/view/ActionDialog.ts:126
 msgid "Edit the output (out)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:113
+#: src/app/view/ActionDialog.ts:127
 msgid "Add an assignment or a match (let)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:113
+#: src/app/view/ActionDialog.ts:127
 msgid "Edit the assignment or match (let)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:114
+#: src/app/view/ActionDialog.ts:128
 msgid "Add a choice (let ... suchthat)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:114
+#: src/app/view/ActionDialog.ts:128
 msgid "Edit the choice (let ... suchthat)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:115
+#: src/app/view/ActionDialog.ts:129
 msgid "Add a test (if)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:115
+#: src/app/view/ActionDialog.ts:129
 msgid "Edit the test (if)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:116
+#: src/app/view/ActionDialog.ts:130
 msgid "Add an event"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:116
+#: src/app/view/ActionDialog.ts:130
 msgid "Edit the event"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:117
+#: src/app/view/ActionDialog.ts:131
 msgid "Add an insertion into a table"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:117
+#: src/app/view/ActionDialog.ts:131
 msgid "Edit the insertion into a table"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:118
+#: src/app/view/ActionDialog.ts:132
 msgid "Add a lookup in a table (get)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:118
+#: src/app/view/ActionDialog.ts:132
 msgid "Edit the lookup in a table (get)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:119
+#: src/app/view/ActionDialog.ts:133
 msgid "Add a call of a process"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:119
+#: src/app/view/ActionDialog.ts:133
 msgid "Edit the call of a process"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:120
+#: src/app/view/ActionDialog.ts:134
 msgid "Add a phase"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:120
+#: src/app/view/ActionDialog.ts:134
 msgid "Edit the phase"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:121
+#: src/app/view/ActionDialog.ts:135
 msgid "Add a synchronisation (sync)"
 msgstr ""
 
-#: src/app/view/ActionDialog.ts:121
+#: src/app/view/ActionDialog.ts:135
 msgid "Edit the synchronisation (sync)"
+msgstr ""
+
+#: src/app/view/ActionDialog.ts:238
+msgid "{name} is not declared: it is"
 msgstr ""
 
 #: src/app/view/SettingsDialog.ts:21
@@ -2787,7 +2895,7 @@ msgstr ""
 msgid "Restore the defaults"
 msgstr ""
 
-#: src/app/controller/Toolbox.ts:66 src/app/controller/PieStudio.ts:1064
+#: src/app/controller/Toolbox.ts:66 src/app/controller/PieStudio.ts:1101
 msgid "Fix the syntax errors of the code first."
 msgstr ""
 
@@ -2873,57 +2981,65 @@ msgstr[1] ""
 msgid "ProVerif is verifying the model..."
 msgstr ""
 
-#: src/app/controller/Verifier.ts:138
+#: src/app/controller/Verifier.ts:124
+msgid "Verifying {files}"
+msgstr ""
+
+#: src/app/controller/Verifier.ts:139
 msgid "Verifying {count} file at the same time, one verifier each."
 msgid_plural "Verifying {count} files at the same time, one verifier each."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/Verifier.ts:142 src/app/controller/Verifier.ts:160
+#: src/app/controller/Verifier.ts:143 src/app/controller/Verifier.ts:161
 msgid "File {name}: {description}"
 msgstr ""
 
-#: src/app/controller/Verifier.ts:235
+#: src/app/controller/Verifier.ts:236
 msgid "{count} goal: {proved} proved, {failed} false, {other} cannot be proved."
 msgid_plural "{count} goals: {proved} proved, {failed} false, {other} cannot be proved."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/Verifier.ts:236
+#: src/app/controller/Verifier.ts:237
 msgid "{count} goal: {proved} proved, {failed} false."
 msgid_plural "{count} goals: {proved} proved, {failed} false."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/Verifier.ts:239
+#: src/app/controller/Verifier.ts:240
 msgid "ProVerif stopped: {message}"
 msgstr ""
 
-#: src/app/controller/Verifier.ts:241
+#: src/app/controller/Verifier.ts:242
 msgid "ProVerif accepts the model; it has no security goals to verify (add a query)."
 msgstr ""
 
-#: src/app/controller/Verifier.ts:245
+#: src/app/controller/Verifier.ts:246
 msgid "Stopped: the browser gave the engine no more memory, after {size} MB (WebAssembly can address at most 4 GB)."
 msgstr ""
 
-#: src/app/controller/Verifier.ts:248
+#: src/app/controller/Verifier.ts:249
 msgid "Stopped: the verification reached its memory budget of {size} MB (Settings, Engine)."
 msgstr ""
 
-#: src/app/controller/Verifier.ts:251
+#: src/app/controller/Verifier.ts:252
 msgid "Stopped: the verification reached its time limit of {seconds} s (Settings, Engine)."
 msgstr ""
 
-#: src/app/controller/Verifier.ts:254
+#: src/app/controller/Verifier.ts:255
 msgid "Cancelled."
 msgstr ""
 
-#: src/app/controller/Verifier.ts:256
+#: src/app/controller/Verifier.ts:257
 msgid "The engine failed: {message}"
 msgstr ""
 
-#: src/app/controller/Verifier.ts:318
+#: src/app/controller/Verifier.ts:262
+msgid "{seconds} s, {size} MB"
+msgstr ""
+
+#: src/app/controller/Verifier.ts:321
 msgid "Stop"
 msgstr ""
 
@@ -2932,247 +3048,285 @@ msgid "A new model. Add declarations with the + of the panel on the left, partie
 msgstr ""
 
 #: src/app/controller/PieStudio.ts:239
+msgid "{count} line"
+msgid_plural "{count} lines"
+msgstr[0] ""
+msgstr[1] ""
+
+#: src/app/controller/PieStudio.ts:242
 msgid "Opened {file}: {count} problem to fix."
 msgid_plural "Opened {file}: {count} problems to fix."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/PieStudio.ts:240
+#: src/app/controller/PieStudio.ts:243
 msgid "Opened {file}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:407
+#: src/app/controller/PieStudio.ts:411
 msgid "{message}: PieStudio verifies and exports these goals as separate files."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:441
+#: src/app/controller/PieStudio.ts:445
 msgid "The model needs the library {name} (@library): open it with File, Open a library, or choose it with the model."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:449
+#: src/app/controller/PieStudio.ts:453
 msgid "{library}, line {line}: {message}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:488
+#: src/app/controller/PieStudio.ts:492
 msgid "Passive attacker: listens only. Click to change."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:488
+#: src/app/controller/PieStudio.ts:492
 msgid "Active attacker: reads, writes and blocks public channels. Click to change."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:489
+#: src/app/controller/PieStudio.ts:493
 msgid "passive attacker"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:509
+#: src/app/controller/PieStudio.ts:513
 msgid "Start: {file}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:811
+#: src/app/controller/PieStudio.ts:838
 msgid "Hints of {file} applied to the model."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:816
+#: src/app/controller/PieStudio.ts:843
 msgid "Choose a ProVerif model (.pv), and possibly its hints (.pp)."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:837
+#: src/app/controller/PieStudio.ts:864
 msgid "Opened the model of the link."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:851
+#: src/app/controller/PieStudio.ts:878
 msgid "Unsaved changes"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:851
+#: src/app/controller/PieStudio.ts:878
 msgid "The changes to {file} are not saved. Replace the model anyway?"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:851
+#: src/app/controller/PieStudio.ts:878
 msgid "Replace"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:886
+#: src/app/controller/PieStudio.ts:913
 msgid "Undid: {label}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:897
+#: src/app/controller/PieStudio.ts:924
 msgid "Redid: {label}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:989
+#: src/app/controller/PieStudio.ts:1019
 msgid "Fix the syntax errors of the code first: the diagram shows the last version that parsed."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1015
+#: src/app/controller/PieStudio.ts:1027
+msgid "{edit}, and the channel {name}"
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1051
 msgid "Edit {kind}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1070
+#: src/app/controller/PieStudio.ts:1107
 msgid "Nothing to rewrite: the new names and the lets that can be are written as in {style}."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1073
+#: src/app/controller/PieStudio.ts:1110
 msgid "Write new and let as in {style}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1074
+#: src/app/controller/PieStudio.ts:1111
 msgid "{count} new name or let written as in {style}."
 msgid_plural "{count} new names and lets written as in {style}."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/PieStudio.ts:1084
+#: src/app/controller/PieStudio.ts:1121
 msgid "Move an action"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1106
+#: src/app/controller/PieStudio.ts:1143
 msgid "Remove the else branch"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1106 src/app/controller/PieStudio.ts:1108
+#: src/app/controller/PieStudio.ts:1143 src/app/controller/PieStudio.ts:1145
 msgid "Add an else branch"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1108
+#: src/app/controller/PieStudio.ts:1145
 msgid "Remove an else branch"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1112
+#: src/app/controller/PieStudio.ts:1149
 msgid "Remove the replication"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1112
+#: src/app/controller/PieStudio.ts:1149
 msgid "Replicate (!)"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1113
+#: src/app/controller/PieStudio.ts:1150
 msgid "Replication"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1114
+#: src/app/controller/PieStudio.ts:1151
 msgid "Run in parallel with another process"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1115
+#: src/app/controller/PieStudio.ts:1152
 msgid "Parallel composition"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1117
+#: src/app/controller/PieStudio.ts:1154
 msgid "Show as code"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1117
+#: src/app/controller/PieStudio.ts:1154
 msgid "Show as a formula"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1120 src/app/controller/PieStudio.ts:1279
+#: src/app/controller/PieStudio.ts:1157 src/app/controller/PieStudio.ts:1316
 msgid "Delete"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1134
+#: src/app/controller/PieStudio.ts:1171
 msgid "Delete {kind}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1183 src/app/controller/PieStudio.ts:1185
+#: src/app/controller/PieStudio.ts:1220 src/app/controller/PieStudio.ts:1222
 msgid "Show {party} once"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1189
+#: src/app/controller/PieStudio.ts:1226
 msgid "Show {party} as symmetric"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1227
+#: src/app/controller/PieStudio.ts:1264
 msgid "Edit the party {name}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1231
+#: src/app/controller/PieStudio.ts:1268
 msgid "Edit a declaration"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1254
+#: src/app/controller/PieStudio.ts:1291
 msgid "Add the party {name}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1256
+#: src/app/controller/PieStudio.ts:1293
 msgid "Add a declaration"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1276
+#: src/app/controller/PieStudio.ts:1313
 msgid "Move up"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1277
+#: src/app/controller/PieStudio.ts:1314
 msgid "Move down"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1291
+#: src/app/controller/PieStudio.ts:1328
 msgid "Move a declaration"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1304
+#: src/app/controller/PieStudio.ts:1341
 msgid "Delete a declaration"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1330
+#: src/app/controller/PieStudio.ts:1367
 msgid "This declaration has no name to rename."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1342
+#: src/app/controller/PieStudio.ts:1379
 msgid "Fix the syntax errors first."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1347
+#: src/app/controller/PieStudio.ts:1384
 msgid "Put the caret on a name to rename it."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1352
+#: src/app/controller/PieStudio.ts:1389
 msgid "Rename {name}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1353
+#: src/app/controller/PieStudio.ts:1390
 msgid "New name of the {kind} {name} ({count} occurrence)"
 msgid_plural "New name of the {kind} {name} ({count} occurrences)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/PieStudio.ts:1365
+#: src/app/controller/PieStudio.ts:1402
 msgid "Rename {name} to {to}"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1366
+#: src/app/controller/PieStudio.ts:1403
 msgid "Renamed {name} to {to} ({count} occurrence)."
 msgid_plural "Renamed {name} to {to} ({count} occurrences)."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/PieStudio.ts:1440
+#: src/app/controller/PieStudio.ts:1431
+msgid "Expert mode"
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1431
+msgid "Design mode"
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1481
 msgid "Active attacker"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1440
-msgid "Passive attacker"
-msgstr ""
-
-#: src/app/controller/PieStudio.ts:1487
+#: src/app/controller/PieStudio.ts:1528
 msgid "Settings saved."
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1507
+#: src/app/controller/PieStudio.ts:1548
 msgid "ProVerif cannot verify these goals in one run ({reason}): the model is exported as {count} file, valid on its own."
 msgid_plural "ProVerif cannot verify these goals in one run ({reason}): the model is exported as {count} files, each valid on its own."
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/app/controller/PieStudio.ts:1509
+#: src/app/controller/PieStudio.ts:1550
 msgid "incompatible goals"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1520
+#: src/app/controller/PieStudio.ts:1561
 msgid "Export for ProVerif"
 msgstr ""
 
-#: src/app/controller/PieStudio.ts:1526
+#: src/app/controller/PieStudio.ts:1567
 msgid "Download all (.zip)"
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1597
+msgid "Rename the model"
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1598
+msgid "File name, ending in {extension}"
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1602
+msgid "Give the file a name."
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1604
+msgid "The name cannot contain {characters}."
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1609
+msgid "Renamed {old} to {file}"
+msgstr ""
+
+#: src/app/controller/PieStudio.ts:1635
+msgid "Saved {file}"
 msgstr ""

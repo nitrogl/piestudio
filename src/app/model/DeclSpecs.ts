@@ -206,11 +206,14 @@ class DeclSpecs {
       }
     , ChannelDecl: {
         title: I18n.mark("Channel"), keyword: "channel", icon: "channel",
-        help: I18n.mark("Public channels (the same as free c: channel)."),
-        fields: [{ key: "names", label: I18n.mark("Channels"), kind: "idents", placeholder: "c" }],
-        defaults: () => ({ names: "" }),
-        from: d => ({ names: d.names.map(n => n.name).join(", ") }),
-        toSource: v => "channel " + DeclSpecs.splitList(v.names).join(", ") + "."
+        help: I18n.mark("Public channels (the same as free c: channel), or private ones (free c: channel [private])."),
+        fields: [
+            { key: "names", label: I18n.mark("Channels"), kind: "idents", placeholder: "c" }
+          , { key: "private", label: "private", kind: "check", hint: I18n.mark("unknown to the attacker (a private channel is drawn dotted)") }
+        ],
+        defaults: () => ({ names: "", private: false }),
+        from: d => ({ names: d.names.map(n => n.name).join(", "), private: false }),
+        toSource: v => ModelEditor.channelDecl(DeclSpecs.splitList(v.names), v.private)
       }
     , ConstDecl: {
         title: I18n.mark("Constant"), keyword: "const", icon: "const", notation: true,

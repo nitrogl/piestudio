@@ -75,6 +75,18 @@ class ModelEditor {
   }
 
   /**
+   * Writes the declaration of new channels: public ones, which the
+   * attacker reads and writes, or private ones, which it does not know.
+   *
+   * @param {Array<string>} names The channels.
+   * @param {boolean} isPrivate True for private channels.
+   * @return {string} "channel c." or "free c: channel [private].".
+   */
+  static channelDecl(names: string[], isPrivate: boolean): string {
+    return isPrivate ? "free " + names.join(", ") + ": channel [private]." : "channel " + names.join(", ") + ".";
+  }
+
+  /**
    * Gives the range of a top-level declaration, its leading comments
    * included.
    *

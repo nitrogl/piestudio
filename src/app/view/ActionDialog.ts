@@ -21,12 +21,12 @@ class ActionDialog {
         , { key: "random", label: I18n.mark("as in CryptoVerif"), kind: "check", hint: I18n.mark("k <-R key; instead of new k: key; ProVerif reads both"), bracket: false }
       ]
     , In: [
-          { key: "chan", label: I18n.mark("Channel"), kind: "text", placeholder: "c", list: "names" }
+          { key: "chan", label: I18n.mark("Channel"), kind: "text", placeholder: "c", list: "channels" }
         , { key: "pattern", label: I18n.mark("Pattern (what is received)"), kind: "text", placeholder: "x: bitstring" }
         , { key: "precise", label: "precise", kind: "check", hint: I18n.mark("a more precise analysis of this input (ProVerif 2.03 and later)") }
       ]
     , Out: [
-          { key: "chan", label: I18n.mark("Channel"), kind: "text", placeholder: "c", list: "names" }
+          { key: "chan", label: I18n.mark("Channel"), kind: "text", placeholder: "c", list: "channels" }
         , { key: "msg", label: I18n.mark("Message"), kind: "term", placeholder: "senc(m, k)" }
       ]
     , Let: [
@@ -94,6 +94,18 @@ class ActionDialog {
   };
 
   /**
+   * What a channel that the model does not know becomes, in English: the
+   * pop-up translates them.
+   *
+   * @type {Array<Object>}
+   */
+  static CHANNELS = [
+      { value: "public", label: I18n.mark("a new public channel") }
+    , { value: "private", label: I18n.mark("a new private channel") }
+    , { value: "none", label: I18n.mark("neither: I declare it myself") }
+  ];
+
+  /**
    * The field that asks for the style of CryptoVerif, by kind of action.
    *
    * @type {Object<string, string>}
@@ -124,9 +136,12 @@ class ActionDialog {
   dialogs: Dialogs;
   kind: string;
   writer: LatexWriter;
+  analysis: Analysis;
   form: FormBuilder;
+  $channel: JQuery<HTMLElement>;
   $preview: JQuery<HTMLElement>;
   $error: JQuery<HTMLElement>;
+  fresh: boolean;
   timer: number;
 
   /**
@@ -159,6 +174,8 @@ class ActionDialog {
     }
     this.kind = kind;
     this.writer = params.writer;
+    this.analysis = params.analysis;
+    this.fresh = false;
     const values = params.node ? {...ActionDialog.DEFAULTS[kind], ...ProcessEditor.actionFields(params.node)} : {...ActionDialog.DEFAULTS[kind]};
     if (!params.node && params.style === "cryptoverif" && ActionDialog.STYLE[kind]) {
       values[ActionDialog.STYLE[kind]] = true;
@@ -170,9 +187,10 @@ class ActionDialog {
       , onChange: () => this.changed()
     });
     const $body = $("<div class=\"st-action-dialog\"></div>");
+    this.$channel = kind === "In" || kind === "Out" ? this.channelChoice() : null;
     this.$preview = $("<div class=\"st-action-preview\"></div>");
     this.$error = $("<div class=\"st-check-result\"></div>");
-    $body.append(this.form.render(), this.$preview, this.$error);
+    $body.append(this.form.render(), this.$channel, this.$preview, this.$error);
     const promise = this.dialogs.open({
         title: I18n.t(ActionDialog.TITLES[kind][params.node ? 1 : 0])
       , icon: "fa-cube"
@@ -185,6 +203,54 @@ class ActionDialog {
     });
     this.update();
     return promise;
+  }
+
+  /**
+   * Builds the choice of what a channel that the model does not know
+   * becomes, hidden until the channel is one.
+   *
+   * @return {jQuery} The choice.
+   */
+  channelChoice(): JQuery {
+    const group = "st-new-channel-" + Math.floor(Math.random()*1e9);
+    const $choice = $("<div class=\"st-new-channel\"></div>").hide().append("<div class=\"form-label st-form-label\"></div>");
+    ActionDialog.CHANNELS.forEach(item => $choice.append($("<label class=\"st-check\"></label>").append(
+        $("<input type=\"radio\" class=\"form-check-input\">").attr({ name: group, value: item.value }).prop("checked", item.value === "public")
+      , $("<span class=\"st-check-name\"></span>").text(I18n.t(item.label))
+      , $("<code class=\"st-check-hint\"></code>").attr("data-channel", item.value))));
+    return $choice;
+  }
+
+  /**
+   * Shows the choice of what the channel becomes when the model does not
+   * know it, with the declaration of each.
+   */
+  updateChannel() {
+    if (!this.$channel) {
+      return;
+    }
+    const name = String(this.form.collect().chan || "").trim();
+    this.fresh = ModelEditor.validIdentifier(name) === null && !ActionDialog.known(this.analysis, name);
+    this.$channel.toggle(this.fresh);
+    if (this.fresh) {
+      this.$channel.children(".st-form-label").text(I18n.t("{name} is not declared: it is", { name: name }));
+      this.$channel.find("[data-channel=public]").text(ModelEditor.channelDecl([name], false));
+      this.$channel.find("[data-channel=private]").text(ModelEditor.channelDecl([name], true));
+    }
+  }
+
+  /**
+   * Tells whether the model knows a name: declared, or bound in a process.
+   *
+   * @param {Analysis} analysis The analysis of the model.
+   * @param {string} name The name.
+   * @return {boolean} True when it does, or when it cannot tell.
+   */
+  static known(analysis: Analysis, name: string): boolean {
+    if (!analysis || !analysis.check || !analysis.check.symbols) {
+      return true;
+    }
+    return !!analysis.global(name) || Array.from(analysis.check.symbols.values()).some((symbol: any) => symbol.name === name);
   }
 
   /**
@@ -202,6 +268,7 @@ class ActionDialog {
    */
   update() {
     let node = null;
+    this.updateChannel();
     this.$error.empty();
     this.$preview.empty();
     try {
@@ -222,12 +289,21 @@ class ActionDialog {
   }
 
   /**
-   * Closes the pop-up with the values, when they make an action.
+   * Closes the pop-up with the values, when they make an action, and the
+   * new channel to declare, if any.
    *
    * @return {Object|undefined} The values, or undefined to stay open.
    */
   accept() {
-    return this.update() ? this.form.collect() : undefined;
+    if (!this.update()) {
+      return undefined;
+    }
+    const values = this.form.collect();
+    const choice = this.fresh ? this.$channel.find("input:checked").val() : "none";
+    if (choice !== "none") {
+      values.channel = { name: String(values.chan).trim(), isPrivate: choice === "private" };
+    }
+    return values;
   }
 }
 // ----------------------------------------------------------------

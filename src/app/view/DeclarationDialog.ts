@@ -143,7 +143,7 @@ class DeclarationDialog {
    *   functions and names.
    */
   static lists(analysis: Analysis) {
-    const lists = { types: ["bitstring", "channel", "bool", "nat", "time"], events: [], tables: [], processes: [], functions: [], names: [] };
+    const lists = { types: ["bitstring", "channel", "bool", "nat", "time"], events: [], tables: [], processes: [], functions: [], names: [], channels: [] };
     for (const decl of analysis.program.decls) {
       switch (decl.kind) {
         case "TypeDecl":
@@ -167,7 +167,22 @@ class DeclarationDialog {
           lists.functions.push(decl.name.name);
           break;
 
+        case "ChannelDecl":
+          decl.names.forEach(name => {
+            lists.names.push(name.name);
+            lists.channels.push(name.name);
+          });
+          break;
+
         case "FreeDecl":
+          decl.names.forEach(name => {
+            lists.names.push(name.name);
+            if (decl.type && decl.type.name === "channel") {
+              lists.channels.push(name.name);
+            }
+          });
+          break;
+
         case "ConstDecl":
           decl.names.forEach(name => lists.names.push(name.name));
           break;

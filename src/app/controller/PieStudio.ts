@@ -365,6 +365,7 @@ class PieStudio {
     
     this.declarations.render(base, { mode: this.mode, writer: this.writer, libraries: this.tools ? this.tools.libraries : [] });
     $("#diagram-stale").toggle(!this.analysis.ok);
+    $("#diagram-pane").toggleClass("st-broken", !this.analysis.ok);
     
     if (this.selection && this.selection.kind === "block" && !this.model.blocks.has(this.selection.id)) {
       this.selection = null;
@@ -1008,6 +1009,7 @@ class PieStudio {
    *
    * @param {string} label What changed, for the history.
    * @param {function(Object):Object} edit Gives the new program.
+   * @param {Object} channel The new channel, {name, isPrivate}, or null.
    * @return {boolean} True when the edit applied.
    */
   editProgram(label: string, edit: ((arg0: any) => any)): boolean {
